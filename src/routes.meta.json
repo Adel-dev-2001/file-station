@@ -1,0 +1,85 @@
+[
+  {
+    "path": "/",
+    "titleKey": "home.pageTitle",
+    "descKey": "meta.home.description"
+  },
+  {
+    "path": "/pdf-tools",
+    "titleKey": "pdfTools.title",
+    "descKey": "pdfTools.desc",
+    "navNameKey": "nav.pdfTools",
+    "category": "documents"
+  },
+  {
+    "path": "/image-converter",
+    "titleKey": "imageConverter.title",
+    "descKey": "imageConverter.desc",
+    "navNameKey": "nav.imageConverter",
+    "category": "documents"
+  },
+  {
+    "path": "/extension-tools",
+    "titleKey": "extensionTools.title",
+    "descKey": "extensionTools.desc",
+    "navNameKey": "nav.extensionTools",
+    "category": "documents"
+  },
+  {
+    "path": "/base64-tool",
+    "titleKey": "base64Tool.title",
+    "descKey": "base64Tool.desc",
+    "navNameKey": "nav.base64Tool",
+    "category": "developer"
+  },
+  {
+    "path": "/url-tool",
+    "titleKey": "urlTool.title",
+    "descKey": "urlTool.desc",
+    "navNameKey": "nav.urlTool",
+    "category": "developer"
+  },
+  {
+    "path": "/json-tool",
+    "titleKey": "jsonTool.title",
+    "descKey": "jsonTool.desc",
+    "navNameKey": "nav.jsonTool",
+    "category": "developer"
+  },
+  {
+    "path": "/qr-generator",
+    "titleKey": "qrGenerator.title",
+    "descKey": "qrGenerator.desc",
+    "navNameKey": "nav.qrGenerator",
+    "category": "utilities"
+  },
+  {
+    "path": "/pass-gen",
+    "titleKey": "passGen.title",
+    "descKey": "passGen.desc",
+    "navNameKey": "nav.passGen",
+    "category": "utilities"
+  },
+  {
+    "path": "/word-count",
+    "titleKey": "wordCount.title",
+    "descKey": "wordCount.desc",
+    "navNameKey": "nav.wordCount",
+    "category": "utilities"
+  },
+  {
+    "path": "/terms",
+    "titleKey": "terms.title",
+    "descKey": "terms.intro"
+  },
+  {
+    "path": "/privacy",
+    "titleKey": "privacy.title",
+    "descKey": "privacy.intro"
+  },
+  {
+    "path": "/support",
+    "titleKey": "support.title",
+    "descKey": "support.desc"
+  }
+]

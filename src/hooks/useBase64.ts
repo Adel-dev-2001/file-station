@@ -1,33 +1,71 @@
-import { useState } from "react";
-import { useCopyToClipboard } from "./useCopyToClipboard";
+import { useMemo, useState } from 'react';
+
+import { useTranslation } from 'react-i18next';
+
+import { decodeBase64Utf8, encodeBase64Utf8 } from '@/lib/base64';
+import {
+  getDisplayPreview,
+  isWithinTextInputLimit,
+  TEXT_TOOL_LIMITS,
+} from '@/lib/textLimits';
+import { downloadBlob } from '@/services/downloadService';
+
+import { useCopyToClipboard } from './useCopyToClipboard';
 
 export function useBase64() {
+  const { t, i18n } = useTranslation();
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [input, setInput] = useState('');
-  const { isCopied, copy } = useCopyToClipboard();
+  const { isCopied, copyFailed, copy } = useCopyToClipboard();
+  const locale = i18n.resolvedLanguage ?? i18n.language;
 
-  const getOutput = (errorText: string) => {
-    if (!input) return { value: '', isError: false };
+  const result = useMemo(() => {
+    if (!input) {
+      return { value: '', isError: false };
+    }
+    if (!isWithinTextInputLimit(input)) {
+      return {
+        value: t('common.inputTooLarge', {
+          max: TEXT_TOOL_LIMITS.maxInputChars.toLocaleString(locale),
+        }),
+        isError: true,
+      };
+    }
     try {
       if (mode === 'encode') {
-        // Modern standards-compliant UTF-8 encoding using TextEncoder
-        const bytes = new TextEncoder().encode(input);
-        const binary = Array.from(bytes, (b) => String.fromCharCode(b)).join('');
-        return { value: btoa(binary), isError: false };
-      } else {
-        // Standards-compliant UTF-8 decoding using TextDecoder
-        const binary = atob(input.trim());
-        const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-        return { value: new TextDecoder().decode(bytes), isError: false };
+        return { value: encodeBase64Utf8(input), isError: false };
       }
+      return { value: decodeBase64Utf8(input), isError: false };
     } catch {
-      return { value: errorText, isError: true };
+      return { value: t('base64Tool.errorDecode'), isError: true };
     }
-  };
+  }, [input, locale, mode, t]);
+
+  const preview = useMemo(
+    () =>
+      result.isError
+        ? {
+            displayText: result.value,
+            isTruncated: false,
+            totalChars: result.value.length,
+            displayedChars: result.value.length,
+          }
+        : getDisplayPreview(result.value),
+    [result],
+  );
 
   const toggleMode = () => {
     setMode((m) => (m === 'encode' ? 'decode' : 'encode'));
     setInput('');
+  };
+
+  const downloadOutput = () => {
+    if (!result.value || result.isError) return;
+    const blob = new Blob([result.value], { type: 'text/plain;charset=utf-8' });
+    downloadBlob(
+      blob,
+      mode === 'encode' ? 'base64-encoded.txt' : 'base64-decoded.txt',
+    );
   };
 
   return {
@@ -35,9 +73,13 @@ export function useBase64() {
     setMode,
     input,
     setInput,
+    output: result.value,
+    isError: result.isError,
+    preview,
     isCopied,
+    copyFailed,
     copy,
-    getOutput,
+    downloadOutput,
     toggleMode,
   };
 }

@@ -9,48 +9,42 @@
       <stop offset="0%" stop-color="#e11d48"/>
       <stop offset="100%" stop-color="#fb7185"/>
     </linearGradient>
-    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#0B0C0E" stop-opacity="0"/>
-    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <!-- Background -->
   <rect width="1200" height="630" fill="url(#bgGrad)"/>
-  <circle cx="200" cy="150" r="300" fill="url(#glowGrad)"/>
-  <circle cx="1000" cy="500" r="250" fill="url(#glowGrad)"/>
+  <circle cx="180" cy="140" r="340" fill="url(#glowGrad)"/>
+  <circle cx="1020" cy="510" r="320" fill="url(#glowGrad)"/>
 
-  <!-- Logo Mark -->
-  <g transform="translate(100, 100)">
-    <rect width="90" height="90" rx="22" fill="url(#primaryGrad)"/>
-    <text x="45" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" fill="#ffffff" text-anchor="middle">FS</text>
+  <g transform="translate(100, 96)">
+    <rect width="88" height="88" rx="22" fill="url(#primaryGrad)"/>
+    <text x="44" y="59" font-family="'Inter', sans-serif" font-size="42" font-weight="900" fill="#ffffff" text-anchor="middle">FS</text>
   </g>
 
-  <!-- Brand Name -->
-  <text x="215" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" fill="#ffffff">File <tspan fill="#f43f5e">Station</tspan></text>
+  <text x="212" y="158" font-family="'Inter', sans-serif" font-size="52" font-weight="800" fill="#ffffff">File <tspan fill="#f43f5e">Station</tspan></text>
 
-  <!-- Hero Headline -->
-  <text x="100" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="#ffffff" letter-spacing="-0.5">
-    Fast, Secure &amp; Free Client-Side Utilities
+  <text x="100" y="280" font-family="'Inter', sans-serif" font-size="46" font-weight="800" fill="#ffffff" letter-spacing="-0.8">
+    Private Client-Side File &amp; Developer Tools
   </text>
-  <text x="100" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400" fill="#9ca3af" width="1000">
-    PDF Merge  |  Image Converter  |  QR Generator  |  JSON Formatter  |  Password Generator
+  <text x="100" y="340" font-family="'Inter', sans-serif" font-size="23" font-weight="400" fill="#9ca3af">
+    PDF Merge · Image Converter · QR Generator · JSON Formatter · Password Generator
   </text>
 
-  <!-- Highlights -->
-  <g transform="translate(100, 420)">
+  <g transform="translate(100, 416)">
     <rect width="260" height="56" rx="14" fill="#1f242d" stroke="#374151" stroke-width="1.5"/>
-    <text x="130" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#34d399" text-anchor="middle">100% Local Processing</text>
+    <text x="130" y="35" font-family="'Inter', sans-serif" font-size="18" font-weight="600" fill="#34d399" text-anchor="middle">Local Processing</text>
 
     <rect x="280" width="260" height="56" rx="14" fill="#1f242d" stroke="#374151" stroke-width="1.5"/>
-    <text x="410" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#60a5fa" text-anchor="middle">Zero Server Uploads</text>
+    <text x="410" y="35" font-family="'Inter', sans-serif" font-size="18" font-weight="600" fill="#60a5fa" text-anchor="middle">No Server Uploads</text>
 
     <rect x="560" width="280" height="56" rx="14" fill="#1f242d" stroke="#374151" stroke-width="1.5"/>
-    <text x="700" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#fbbf24" text-anchor="middle">EN / AR / RU Support</text>
+    <text x="700" y="35" font-family="'Inter', sans-serif" font-size="18" font-weight="600" fill="#fbbf24" text-anchor="middle">EN / AR / RU Support</text>
   </g>
 
-  <!-- Footer link -->
-  <text x="100" y="560" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#6b7280">
-    https://filestation.app
+  <text x="100" y="558" font-family="'Inter', sans-serif" font-size="20" font-weight="500" fill="#9ca3af">
+    https://adel-dev-2001.github.io/file-station/
   </text>
 </svg>

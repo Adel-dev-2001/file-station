@@ -1,9 +1,9 @@
-import React from "react";
+import type { ReactNode } from 'react';
 
 export type Theme = 'dark' | 'light' | 'system';
 
 export interface ThemeProviderProps {
-  children: React.ReactNode;
+  children: ReactNode;
   defaultTheme?: Theme;
   storageKey?: string;
 }

@@ -1,55 +1,82 @@
-import { PDFDocument } from "pdf-lib";
+import { EncryptedPDFError, PDFDocument } from 'pdf-lib';
 
-const MAX_PDF_COUNT = 20;
-const MAX_PDF_FILE_BYTES = 50 * 1024 * 1024;
-const MAX_TOTAL_PDF_BYTES = 100 * 1024 * 1024;
+import { FILE_LIMITS, isValidFileSize } from '@/lib/fileLimits';
 
-export class PdfService {
-  private static instance: PdfService;
+export type PdfMergeErrorCode =
+  | 'too_few_files'
+  | 'too_many_files'
+  | 'file_too_large'
+  | 'total_too_large'
+  | 'encrypted'
+  | 'corrupt';
 
-  private constructor() {}
+export class PdfMergeError extends Error {
+  readonly code: PdfMergeErrorCode;
 
-  public static getInstance(): PdfService {
-    if (!PdfService.instance) {
-      PdfService.instance = new PdfService();
-    }
-    return PdfService.instance;
-  }
-
-  /**
-   * Merges multiple PDF files into a single PDF document.
-   * @param files Array of PDF Files
-   * @returns Promise resolving to Uint8Array containing the merged PDF bytes
-   */
-  public async mergePdfs(files: File[]): Promise<Uint8Array> {
-    if (files.length < 2) {
-      throw new Error("Select at least two PDF files.");
-    }
-    if (files.length > MAX_PDF_COUNT) {
-      throw new Error(`You can merge at most ${MAX_PDF_COUNT} PDF files at once.`);
-    }
-
-    const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
-    if (files.some(file => file.size <= 0 || file.size > MAX_PDF_FILE_BYTES)) {
-      throw new Error("Each PDF must be larger than zero and no larger than 50 MB.");
-    }
-    if (totalBytes > MAX_TOTAL_PDF_BYTES) {
-      throw new Error("The combined size of selected PDFs must not exceed 100 MB.");
-    }
-
-    const mergedPdf = await PDFDocument.create();
-
-    for (const file of files) {
-      const arrayBuffer = await file.arrayBuffer();
-      const pdf = await PDFDocument.load(arrayBuffer);
-      const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
-      copiedPages.forEach((page) => {
-        mergedPdf.addPage(page);
-      });
-    }
-
-    return await mergedPdf.save();
+  constructor(code: PdfMergeErrorCode, message: string) {
+    super(message);
+    this.name = 'PdfMergeError';
+    this.code = code;
   }
 }
 
-export const pdfService = PdfService.getInstance();
+export async function mergePdfs(files: File[]): Promise<Uint8Array> {
+  if (files.length < FILE_LIMITS.pdf.minFiles) {
+    throw new PdfMergeError('too_few_files', 'Select at least two PDF files.');
+  }
+  if (files.length > FILE_LIMITS.pdf.maxFiles) {
+    throw new PdfMergeError(
+      'too_many_files',
+      `You can merge at most ${FILE_LIMITS.pdf.maxFiles} PDF files at once.`,
+    );
+  }
+
+  const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+  if (
+    files.some(
+      (file) => !isValidFileSize(file.size, FILE_LIMITS.pdf.maxFileBytes),
+    )
+  ) {
+    throw new PdfMergeError(
+      'file_too_large',
+      'Each PDF must be larger than zero and no larger than 50 MB.',
+    );
+  }
+  if (totalBytes > FILE_LIMITS.pdf.maxTotalBytes) {
+    throw new PdfMergeError(
+      'total_too_large',
+      'The combined size of selected PDFs must not exceed 100 MB.',
+    );
+  }
+
+  const mergedPdf = await PDFDocument.create();
+
+  for (const file of files) {
+    const arrayBuffer = await file.arrayBuffer();
+    let pdf: PDFDocument;
+    try {
+      pdf = await PDFDocument.load(arrayBuffer);
+    } catch (error) {
+      if (
+        error instanceof EncryptedPDFError ||
+        (error instanceof Error && /encrypted/i.test(error.message))
+      ) {
+        throw new PdfMergeError(
+          'encrypted',
+          `PDF "${file.name}" is password-protected.`,
+        );
+      }
+      throw new PdfMergeError(
+        'corrupt',
+        `PDF "${file.name}" could not be parsed.`,
+      );
+    }
+
+    const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+    copiedPages.forEach((page) => {
+      mergedPdf.addPage(page);
+    });
+  }
+
+  return mergedPdf.save();
+}

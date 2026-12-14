@@ -1,40 +1,56 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-/**
- * Reusable custom hook to copy text to user clipboard and indicate copying state.
- * @param timeout Success flag duration in ms (default: 2000)
- */
+import { copyTextToClipboard } from '@/lib/clipboard';
+
+export type CopyStatus = 'idle' | 'copied' | 'failed';
+
 export function useCopyToClipboard(timeout = 2000) {
-  const [isCopied, setIsCopied] = useState(false);
+  const [status, setStatus] = useState<CopyStatus>('idle');
+  const timerRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
 
-  const copy = (text: string) => {
-    if (!text) return;
-    
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text)
-        .then(() => {
-          setIsCopied(true);
-          setTimeout(() => setIsCopied(false), timeout);
-        })
-        .catch((err) => {
-          console.error("Failed to copy text using clipboard API: ", err);
-        });
-    } else {
-      // Fallback
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      document.body.appendChild(textArea);
-      textArea.select();
-      try {
-        document.execCommand("copy");
-        setIsCopied(true);
-        setTimeout(() => setIsCopied(false), timeout);
-      } catch (err) {
-        console.error("Fallback copy failed: ", err);
+  const scheduleReset = useCallback(
+    (nextStatus: Exclude<CopyStatus, 'idle'>) => {
+      if (!mountedRef.current) return;
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
       }
-      document.body.removeChild(textArea);
-    }
-  };
+      setStatus(nextStatus);
+      timerRef.current = window.setTimeout(() => {
+        if (mountedRef.current) {
+          setStatus('idle');
+        }
+        timerRef.current = null;
+      }, timeout);
+    },
+    [timeout],
+  );
 
-  return { isCopied, copy };
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, []);
+
+  const copy = useCallback(
+    (text: string) => {
+      if (!text) return;
+
+      void copyTextToClipboard(text).then((succeeded) => {
+        scheduleReset(succeeded ? 'copied' : 'failed');
+      });
+    },
+    [scheduleReset],
+  );
+
+  return {
+    isCopied: status === 'copied',
+    copyFailed: status === 'failed',
+    copy,
+  };
 }

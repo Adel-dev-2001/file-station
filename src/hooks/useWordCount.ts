@@ -1,24 +1,27 @@
-import { useState } from "react";
+import { useDeferredValue, useMemo, useState } from 'react';
+
+import { useTranslation } from 'react-i18next';
+
+import { isWithinTextInputLimit, TEXT_TOOL_LIMITS } from '@/lib/textLimits';
+import { countTextStatsWithinLimit } from '@/lib/wordCount';
 
 export function useWordCount() {
+  const { t, i18n } = useTranslation();
   const [text, setText] = useState('');
+  const deferredText = useDeferredValue(text);
+  const locale = i18n.resolvedLanguage ?? i18n.language;
 
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  const chars = text.length;
-  const charsNoSpaces = text.replace(/\s/g, '').length;
-  // Multilingual sentence boundary detection (Latin . ? ! and Arabic ؟)
-  const sentences = text.trim()
-    ? text
-        .split(/[.?!؟\n]+/)
-        .map((s) => s.trim())
-        .filter(Boolean).length
-    : 0;
-  const paragraphs = text.trim()
-    ? text
-        .split(/\n+/)
-        .map((p) => p.trim())
-        .filter(Boolean).length
-    : 0;
+  const isTooLarge = !isWithinTextInputLimit(text);
+  const error = isTooLarge
+    ? t('common.inputTooLarge', {
+        max: TEXT_TOOL_LIMITS.maxInputChars.toLocaleString(locale),
+      })
+    : null;
+
+  const { stats } = useMemo(
+    () => countTextStatsWithinLimit(deferredText, locale),
+    [deferredText, locale],
+  );
 
   const clear = () => {
     setText('');
@@ -27,11 +30,8 @@ export function useWordCount() {
   return {
     text,
     setText,
-    words,
-    chars,
-    charsNoSpaces,
-    sentences,
-    paragraphs,
+    error,
+    ...stats,
     clear,
   };
 }
