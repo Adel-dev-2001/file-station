@@ -1,246 +1,126 @@
 # File Station
 
-A client-side web application providing everyday file and developer utilities directly in the browser. All file processing and text transformations run locally on the user's device using standard Web APIs and client-side libraries, with zero file uploads to external servers.
+Client-side file and developer utilities that run locally in the browser with no backend server and no file uploads.
 
-[![React](https://img.shields.io/badge/React-19.0-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-6.4-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+Live site: [https://adel-dev-2001.github.io/file-station/](https://adel-dev-2001.github.io/file-station/)
+
+[![React 19.3](https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript 5.8](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite 6.4](https://img.shields.io/badge/Vite-6.4-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS 4.3](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
 
----
+## Screenshots
 
-## Table of Contents
+| English (Light)                                                        | English (Dark)                                                       |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| ![Home page in English light mode](docs/screenshots/home-en-light.png) | ![Home page in English dark mode](docs/screenshots/home-en-dark.png) |
 
-- [Overview](#overview)
-- [Academic & Educational Note](#academic--educational-note)
-- [Implemented Tools & Specifications](#implemented-tools--specifications)
-- [Architecture & Code Organization](#architecture--code-organization)
-- [Performance & Code Splitting](#performance--code-splitting)
-- [Security & Privacy](#security--privacy)
-- [Internationalization & Accessibility](#internationalization--accessibility)
-- [SEO & Structured Data](#seo--structured-data)
-- [Getting Started](#getting-started)
-- [Testing & Quality Assurance](#testing--quality-assurance)
-- [Deployment](#deployment)
-- [License](#license)
+| Arabic RTL (Dark)                                                       | QR Code Generator (Light)                                               |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| ![Home page in Arabic RTL dark mode](docs/screenshots/home-ar-dark.png) | ![QR code generator in light mode](docs/screenshots/tools-qr-light.png) |
 
----
+## Tools
 
-## Overview
+| Tool                       | Route              | Limits & Behavior                                                                                                                                                                  |
+| -------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PDF Merger                 | `/pdf-tools`       | 2–20 PDFs, 50 MB each, 100 MB combined; reorders files and rejects encrypted or corrupt PDFs with typed errors                                                                     |
+| Image Converter            | `/image-converter` | JPEG, PNG, WEBP, GIF, BMP up to 20 MB and 20 MP; exports PNG, JPG (white background fill for alpha), or WEBP (feature-detected); GIFs use the first frame                          |
+| Extension Changer          | `/extension-tools` | Files up to 100 MB, 1–12 alphanumeric extension chars; strips trailing dots from base names and renames extension only without transcoding                                         |
+| QR Code Generator          | `/qr-generator`    | Level H with mode-aware Version 40 limits (`3,057` numeric, `1,852` alphanumeric, `1,273` UTF-8 bytes), 128–512px PNG export, contrast warning < 3:1                               |
+| Base64 Encoder / Decoder   | `/base64-tool`     | UTF-8 (`TextEncoder`/`TextDecoder`, `fatal: true`), `base64url` & whitespace support; 5M char limit, warning > 1M, 100k preview cap + Download                                     |
+| URL Encoder / Decoder      | `/url-tool`        | `encodeURIComponent` / `decodeURIComponent` with `URIError` handling; 5M char limit, warning > 1M, 100k preview cap + Download                                                     |
+| JSON Formatter & Validator | `/json-tool`       | Single-pass lossless formatter/minifier preserving big ints, `1.10`, `1e3`, `-0`, escapes, and duplicate keys; RFC 8259 errors with 1-based lines & Unicode code-point columns; 5M |
+| Password Generator         | `/pass-gen`        | 6–64 chars via `crypto.getRandomValues` with rejection sampling and Fisher-Yates shuffle                                                                                           |
+| Word & Character Counter   | `/word-count`      | 5M char limit (warning > 1M); verified-whitelist scanner + `Intl.Segmenter` delegation; original-grapheme `charsNoSpaces` ([details](docs/word-counter.md))                        |
 
-**File Station** consolidates common document, image, and developer utilities into a single, fast interface without relying on a backend processing server. Traditional online file utilities require uploading documents to remote servers, introducing latency, bandwidth costs, and privacy concerns. By contrast, File Station executes all file operations in memory within the browser using `pdf-lib`, `HTML5 Canvas`, `Web Crypto API`, and standard UTF-8 binary streams.
-
-Key characteristics of the platform:
-- **Local Execution**: Files selected by the user never leave the browser.
-- **Multilingual Interface**: Full support for English, Arabic (with automatic RTL layout switching), and Russian.
-- **Responsive Theme System**: Light and dark modes with system preference detection and persistent state in `localStorage`.
-- **Zero Backend Overhead**: Can be hosted on any static file server or CDN with no database or server runtime required.
-
----
-
-## Academic & Educational Note
-
-> **Note for Academic Reviewers & Evaluation Committees**
->
-> This project was developed by **Adel Mohamed** as part of an ongoing self-directed learning journey in software engineering, modern web architecture, and applied computer science. The primary objective of this work is to study how client-side web technologies can handle binary file manipulation, cryptographic operations, and multilingual user interfaces efficiently in the browser.
->
-> While careful attention has been given to code structure, input validation, web security standards, and performance optimization, this repository represents an evolving educational portfolio project. As part of a continuous learning process, certain implementations may still have room for further architectural refinement or optimization. Constructive feedback, academic critique, and technical suggestions are sincerely welcomed.
-
----
-
-## Implemented Tools & Specifications
-
-The application includes nine utilities grouped into three categories (Documents & Files, Developer Tools, and Utilities), along with dedicated Terms of Service, Privacy Policy, and Support pages.
-
-| Tool | Route | Core Implementation | Limits & Safeguards | Description |
-|---|---|---|---|---|
-| **PDF Merger** | `/pdf-tools` | `pdf-lib` (`PDFDocument`) | Min 2 files; max 20 files; 50 MB per file; 100 MB total | Combines multiple PDF documents in a user-defined order and exports a single merged PDF file. Encrypted or corrupted files are caught and reported via inline alerts. |
-| **Image Converter** | `/image-converter` | HTML5 `Canvas` 2D & `canvas.toBlob()` | Max 20 MB file size; max 20 megapixels (`width * height <= 20,000,000`) | Converts JPEG, PNG, WEBP, GIF, and BMP images to PNG, JPG, or WEBP. Includes a quality slider (10% to 100%) for lossy formats (JPG and WEBP). Animated GIFs are converted using their first frame. |
-| **Extension Changer** | `/extension-tools` | `Blob` (`application/octet-stream`) | Max 100 MB file size; alphanumeric extensions (1 to 12 chars) | Outputs a copy of the selected file with a modified file extension. Includes a clear technical notice explaining that renaming an extension does not transcode internal file bytes. |
-| **QR Code Generator** | `/qr-generator` | `qrcode.react` (`QRCodeCanvas`) | High error correction (`Level H`, 30% recovery); 4-module quiet zone | Generates customizable QR codes for URLs and text strings with configurable foreground/background hex colors and canvas resolutions from 128px to 512px. Exports directly to PNG. |
-| **Base64 Encoder / Decoder** | `/base64-tool` | `TextEncoder`, `TextDecoder`, `btoa`, `atob` | Full UTF-8 byte stream compatibility | Encodes and decodes text to and from Base64 format safely across Latin, Arabic, Cyrillic, and emoji character sets without using deprecated `escape`/`unescape` functions. |
-| **URL Encoder / Decoder** | `/url-tool` | `encodeURIComponent`, `decodeURIComponent` | Safe `URIError` exception handling | Encodes and decodes URLs and query parameters with one-click mode switching and clipboard copying. |
-| **JSON Formatter & Validator** | `/json-tool` | `JSON.parse`, `JSON.stringify` | Syntax validation with parser error reporting | Formats JSON with 2-space indentation or minifies it into a compact payload, displaying real-time validity status and syntax error messages. |
-| **Password Generator** | `/pass-gen` | `window.crypto.getRandomValues` (`Uint32Array`) | Length from 6 to 64 characters; at least one character group required | Generates cryptographically strong random passwords. Uses rejection sampling to eliminate modulo bias and a secure Fisher-Yates shuffle to guarantee at least one character from each enabled character set (uppercase, lowercase, numbers, symbols). |
-| **Word & Character Counter** | `/word-count` | Regular expression tokenization & `toLocaleString` | Supports Latin and Arabic sentence punctuation (`.`, `?`, `!`, and Arabic question mark) | Calculates real-time counts for words, total characters, characters excluding spaces, sentences, and paragraphs. |
-
----
-
-## Architecture & Code Organization
-
-The project follows a layered separation of concerns to keep UI rendering separate from business logic and browser API interactions:
-
-1. **Pages Layer (`src/pages/`)**: Route-level React components responsible solely for layout, user interaction bindings, and rendering state provided by custom hooks.
-2. **Hooks Layer (`src/hooks/`)**: Custom React hooks that manage state, input validation, object URL lifecycle cleanup, and error states for each tool.
-3. **Services Layer (`src/services/`)**: Framework-agnostic TypeScript classes (`PdfService`, `ImageService`, `PasswordService`, `DownloadService`) that encapsulate binary processing, canvas drawing, cryptographic sampling, and DOM file downloads.
-4. **Components & UI Primitives (`src/components/`)**: Shared layout controllers (`ErrorBoundary`, `ThemeProvider`, `ThemeToggle`) and reusable UI primitives (`Button`, `Card`).
-
-### Directory Layout
-
-```text
-file-station/
-  .github/
-    workflows/
-      ci.yml                   # GitHub Actions workflow for type-checking and build verification
-  public/
-    _headers                   # HTTP security headers for Cloudflare Pages and Netlify
-    favicon.svg                # Vector application icon
-    og-image.svg               # OpenGraph social preview image (1200x630)
-    robots.txt                 # Search engine crawler directives
-    site.webmanifest           # Web application manifest
-    sitemap.xml                # Multilingual XML sitemap with hreflang annotations
-  src/
-    components/
-      ui/
-        Button.tsx             # Reusable button component with variant and size styles
-        Card.tsx               # Card container primitives
-      ErrorBoundary.tsx        # React error boundary for graceful runtime recovery
-      ThemeProvider.tsx        # Light/dark theme context and localStorage persistence
-      ThemeToggle.tsx          # Accessible theme switcher button
-    constants/
-      navigation.ts            # Navigation menu categories and route definitions
-      translations.ts          # Localization dictionaries for English, Arabic, and Russian
-    hooks/
-      useBase64.ts             # UTF-8 Base64 encoding and decoding state hook
-      useCopyToClipboard.ts    # Clipboard API wrapper with timeout feedback
-      useExtensionTools.ts     # File extension modification and validation hook
-      useImageConverter.ts     # Image file validation, preview URL cleanup, and conversion hook
-      useJsonTool.ts           # JSON parsing, formatting, and minification hook
-      useLayout.ts             # Header navigation, language switching, RTL/LTR sync, and dynamic SEO
-      usePasswordGenerator.ts  # Password configuration and generation state hook
-      usePdfMerger.ts          # Multi-PDF ordering, size validation, and merge hook
-      useUrlTool.ts            # URL encoding and decoding state hook
-      useWordCount.ts          # Text metrics calculation hook
-    lib/
-      utils.ts                 # Class name merging utility (clsx + tailwind-merge)
-    pages/                     # Lazy-loaded route views (Home, 9 Tools, Terms, Privacy, Support)
-    services/
-      downloadService.ts       # Blob and Canvas download helper with URL revocation
-      imageService.ts          # HTML5 Canvas image format and quality conversion service
-      passwordService.ts       # Web Crypto CSPRNG password generator with rejection sampling
-      pdfService.ts            # pdf-lib wrapper for merging PDF documents
-    types/                     # TypeScript interfaces for image, PDF, navigation, and theme
-    App.tsx                    # Router configuration, lazy route definitions, and main layout shell
-    i18n.ts                    # i18next initialization and browser language detector setup
-    index.css                  # Tailwind CSS v4 configuration and custom theme tokens
-    main.tsx                   # React DOM root mount
-  test/
-    base64.test.mjs            # Unit tests for UTF-8 Base64 encoding and decoding
-    password.test.mjs          # Unit tests for password generator bounds and character sets
-    wordcount.test.mjs         # Unit tests for multilingual word and sentence counting
-  .env.example                 # Example environment configuration
-  index.html                   # HTML5 entry point with meta tags and JSON-LD structured data
-  LICENSE                      # MIT License
-  package.json                 # Project metadata, scripts, and dependencies
-  tsconfig.json                # TypeScript compiler configuration
-  vercel.json                  # Vercel SPA routing rules and HTTP security headers
-  vite.config.ts               # Vite bundler configuration and Rollup manual chunking
-```
-
----
-
-## Performance & Code Splitting
-
-To prevent large third-party libraries (such as `pdf-lib` and `qrcode.react`) from slowing down the initial page load, the application implements both route-level lazy loading and manual vendor chunking:
-
-- **Route Lazy Loading**: All page components in `src/App.tsx` are loaded on demand via `React.lazy()` and wrapped in a `Suspense` boundary.
-- **Vendor Chunk Isolation**: `vite.config.ts` separates major dependencies into dedicated cacheable chunks (`vendor-react`, `vendor-pdf`, `vendor-qr`, `vendor-motion`, `vendor-i18n`, `vendor-icons`).
-- **Bundle Footprint**: The initial entry JavaScript chunk is kept under 86 KB (approx. 27 KB gzipped), while the 430 KB PDF engine is downloaded only when a user navigates to `/pdf-tools`.
-
----
-
-## Security & Privacy
-
-- **Zero Server File Transfers**: File tools operate strictly on local `File`, `ArrayBuffer`, and `Blob` objects in browser memory.
-- **Memory Management**: Object URLs created via `URL.createObjectURL()` for image previews and file downloads are systematically revoked using `URL.revokeObjectURL()` to prevent memory leaks.
-- **Cryptographic Quality**: Password generation relies on `window.crypto.getRandomValues()` rather than `Math.random()`, using rejection sampling over a 32-bit unsigned integer space so every character in the selected pool has an equal probability of selection.
-- **Resource Exhaustion Safeguards**:
-  - Image Converter enforces a 20 MB file limit and a 20-megapixel dimension limit before allocating canvas memory.
-  - PDF Merger enforces a 20-file limit, 50 MB per-file cap, and 100 MB combined size cap.
-  - Extension Changer enforces a 100 MB file limit and strict alphanumeric regex validation on file extensions.
-- **HTTP Security Headers**: Both `public/_headers` and `vercel.json` configure strict production headers:
-  - `Content-Security-Policy` restricting script, style, font, image, and connection origins.
-  - `X-Content-Type-Options: nosniff`
-  - `X-Frame-Options: DENY`
-  - `Referrer-Policy: strict-origin-when-cross-origin`
-  - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
-- **Dependency Hygiene**: Audited via `npm audit` with zero known vulnerabilities across the dependency tree.
-
----
-
-## Internationalization & Accessibility
-
-- **Supported Languages**: English (`en`), Arabic (`ar`), and Russian (`ru`).
-- **Automatic Direction Switching**: Selecting Arabic automatically sets `dir="rtl"` and `lang="ar"` on the root `<html>` element; English and Russian set `dir="ltr"`.
-- **Complete Localization Parity**: All 193 translation keys in `src/constants/translations.ts` are maintained in parallel across all three languages.
-- **Accessible Feedback**: Validation warnings and processing errors are rendered using inline alert banners (`role="alert"`) rather than blocking native browser `alert()` dialogs. Interactive controls include screen-reader labels and keyboard focus rings.
-
----
-
-## SEO & Structured Data
-
-- **Dynamic Metadata**: `useLayout.ts` updates `document.title`, `<meta name="description">`, OpenGraph title/description tags, and `<link rel="canonical">` on every route change and language switch.
-- **Schema.org JSON-LD**: `index.html` embeds a structured data graph defining both `WebApplication` and `WebSite` schemas, including supported languages, feature lists, pricing (`0 USD`), and author metadata.
-- **Crawler & Sitemap Support**: `public/robots.txt` and `public/sitemap.xml` provide search engines with complete route indexing and multilingual `xhtml:link` `hreflang` alternates (`en`, `ar`, `ru`, `x-default`).
-
----
+Additional pages: `/terms`, `/privacy`, `/support`, and `404`. Interface languages: English (`en`), Arabic (`ar`, RTL), and Russian (`ru`).
 
 ## Getting Started
 
-### Prerequisites
-
-- **Node.js**: Version 20.19+ or 22.12+ LTS
-- **npm**: Included with Node.js
-
-### Installation & Local Development
+Prerequisites: Node.js `>= 20.19` (`.nvmrc` pins `22`).
 
 ```bash
-# Clone the repository
 git clone https://github.com/Adel-dev-2001/file-station.git
-
-# Navigate into the project directory
 cd file-station
-
-# Install dependencies
-npm install
-
-# Start the development server
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser. No `.env` file or external API keys are required.
+Optional environment variables (see [`.env.example`](./.env.example)):
 
----
+- `VITE_SITE_URL`: Canonical base URL used for `<link rel="canonical">`, `sitemap.xml`, and `robots.txt` (defaults to `https://adel-dev-2001.github.io/file-station`).
+- `VITE_BASE_PATH`: Public base path for Vite builds (defaults to `/file-station/` in production and `/` in development).
 
-## Testing & Quality Assurance
+## Scripts
 
-The repository includes static type checking, production build verification, and unit tests using the native Node.js test runner (`node:test`).
+| Script                       | Command                                              | Purpose                                                                                                  |
+| ---------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                | `vite`                                               | Start local development server                                                                           |
+| `npm run build`              | `vite build && node scripts/prerender.mjs`           | Build production bundle and prerender per-route HTML, `404.html`, `sitemap.xml`, and `robots.txt`        |
+| `npm run preview`            | `vite preview`                                       | Preview the built `dist/` output locally at `/file-station/`                                             |
+| `npm run typecheck`          | `tsc --noEmit && tsc -p tsconfig.node.json --noEmit` | Strict TypeScript checks for app, config, and E2E files                                                  |
+| `npm run lint`               | `eslint .`                                           | ESLint (`typescript-eslint`, `react-hooks`, `react-refresh`, `jsx-a11y`, `simple-import-sort`)           |
+| `npm run format`             | `prettier --write .`                                 | Format repository files with Prettier and canonical Tailwind class sorting                               |
+| `npm run format:check`       | `prettier --check .`                                 | Verify Prettier formatting                                                                               |
+| `npm test`                   | `vitest run`                                         | Run **101 Vitest unit tests across 23 suites** (including ICU whitelist, CSP hash, i18n fallback, fonts) |
+| `npm run verify:wordclasses` | `node scripts/verify-word-classes.mjs`               | Verify all 1,112,064 Unicode scalar values against `Intl.Segmenter` and `countTextStats`                 |
+| `npm run bench`              | `node scripts/bench-text.mjs`                        | Benchmark Word Counter (16 script workloads) and 5 MB JSON formatting against real code                  |
+| `npm run check:live`         | `node scripts/check-live.mjs [url]`                  | Post-deploy HTTP smoke check for sitemap routes, metadata, CSP hash, assets, icons, and 404 page         |
+| `npm run e2e`                | `playwright test --project=chromium`                 | Run Chromium Playwright accessibility (`axe-core`), focus, clipping, workflow, and regression specs      |
+| `npm run e2e:all`            | `playwright test`                                    | Run all **96 Playwright specs** (`32`/browser across Chromium, Firefox, WebKit)                          |
+| `npm run e2e:install`        | `playwright install --with-deps chromium`            | Install Chromium binary and system dependencies for Playwright                                           |
+| `npm run lighthouse`         | `lhci autorun` (mobile + desktop, `en`/`ar`/`ru`)    | Run Lighthouse CI mobile and desktop median assertions for `en`, `ar`, and `ru` against `vite preview`   |
 
-| Script | Command | Description |
-|---|---|---|
-| `npm run dev` | `vite` | Starts the local development server with Hot Module Replacement (HMR) |
-| `npm run lint` | `tsc --noEmit` | Runs the TypeScript compiler to verify type safety across all files |
-| `npm test` | `node --test test/*.test.mjs` | Executes automated unit tests for Base64 UTF-8 integrity, password bounds, and word counting |
-| `npm run build` | `tsc --noEmit && vite build` | Type-checks the project and builds optimized production assets into `dist/` |
-| `npm run preview` | `vite preview` | Serves the compiled `dist/` directory locally for production testing |
+## Project Layout
 
-Continuous Integration is configured in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) to run `npm ci`, `npm run lint`, `npm test`, and `npm run build` automatically on Node.js 20.x and 22.x on every push and pull request.
+```text
+.github/workflows/   # ci.yml (Node 20/22/24, Chromium E2E, manual cross-browser, LHCI, audit), deploy.yml
+docs/                # screenshots/, testing.md, word-counter.md
+e2e/                 # accessibility.spec.ts, regressions.spec.ts, workflows.spec.ts
+public/              # _headers, icons, manifest, og-image.png
+scripts/             # bench-text.mjs, check-live.mjs, generate-assets.mjs, measure-lang-timing.mjs, prerender.mjs, verify-word-classes.mjs
+src/                 # components/, hooks/, lib/, locales/ (en/ar/ru), pages/, services/, types/
+```
 
----
+## Testing & Verification
+
+- **Unit tests**: `npm test` runs **101 tests across 23 suites** including a 20,000-case RFC 8259 JSON fuzz, two 5,000-string Word Counter differential suites, ICU whitelist re-verification, inline theme-init + locale-preload SHA-256 CSP verification, lazy locale failure/retry recovery, bootstrap fallback rendering, and woff2-only font subset checks. See [`docs/testing.md`](./docs/testing.md) for the per-file breakdown.
+- **Word Counter verification & benchmarks**: `npm run verify:wordclasses` verifies all `1,112,064` Unicode scalar values (`0` mismatches) and `npm run bench` benchmarks 16 script workloads plus 5 MB JSON formatting. See [`docs/word-counter.md`](./docs/word-counter.md).
+- **Cross-browser E2E & Lighthouse**: `npm run e2e:all` runs `96` Playwright specs (`32` Chromium, `32` Firefox, `32` WebKit); `npm run lighthouse` checks 3-run mobile and desktop medians for English (`/`), Arabic (`/?lng=ar`), and Russian (`/?lng=ru`) (non-blocking and CPU-dependent in CI). Lighthouse medians reported for earlier versions are English unless stated otherwise; see [`docs/testing.md`](./docs/testing.md) for `en`, `ar`, and `ru` tables.
 
 ## Deployment
 
-After running `npm run build`, the static output in the `dist/` folder can be deployed to any static hosting provider:
+- **GitHub Pages (default)**: Pushing to `main` triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml), running `typecheck`, `lint`, `format:check`, `test`, and `build` before publishing `dist/`. Set **Settings -> Pages -> Source** to **GitHub Actions** and submit `https://adel-dev-2001.github.io/file-station/sitemap.xml` in Google Search Console (subpath sites are not covered by domain-root `robots.txt`).
+- **Vercel / Netlify / Cloudflare Pages**: Set `VITE_BASE_PATH=/` and `VITE_SITE_URL=https://your-domain.example`, build `dist/`, and publish. [`vercel.json`](./vercel.json) and [`public/_headers`](./public/_headers) supply full HTTP security headers and SPA rewrites.
 
-- **Vercel**: Import the GitHub repository directly. [`vercel.json`](./vercel.json) automatically configures SPA route rewrites, asset caching, and security headers.
-- **Netlify / Cloudflare Pages**: Set the build command to `npm run build` and the publish directory to `dist`. [`public/_headers`](./public/_headers) is automatically copied into `dist/_headers` during the build.
-- **Nginx / Apache / Docker**: Serve the `dist/` directory and configure a fallback to `/index.html` for client-side routing.
+## Security & Privacy
 
----
+- All file and text processing runs locally in the browser with no backend server and no third-party font or script requests (`@fontsource/inter` and `@fontsource/cairo` are self-hosted).
+- Only two `localStorage` keys are used: `file-station-theme` and `i18nextLng`.
+- `index.html`, all prerendered pages, and `404.html` enforce `<meta http-equiv="Content-Security-Policy">` (`script-src 'self' 'sha256-...'` matching the inlined pre-paint theme-init script, with no `'unsafe-inline'`). See [`SECURITY.md`](./SECURITY.md).
 
-## License
+## Accessibility
 
-This project is licensed under the **MIT License**. See the [LICENSE](./LICENSE) file for full details.
+Guarantees actively enforced by automated specs (`npm run e2e:all`), Lighthouse CI (`npm run lighthouse`), and ESLint (`npm run lint`):
 
-**Author**: Adel Mohamed ([@Adel-dev-2001](https://github.com/Adel-dev-2001))
+- **0 `axe-core` WCAG 2.0/2.1 A & AA violations** across all 13 routes + `404` in English (light & dark), Arabic RTL (`?lng=ar`), and Russian Cyrillic (`?lng=ru`), plus interactive states including the locale-load fallback banner (`e2e/accessibility.spec.ts`).
+- **Before/after computed-style focus indicators and card clipping guards**: keyboard `Tab` focus verification across all routes in light and dark modes (unique DOM-path keys, 150-stop cycle check, plus a negative `outline-none focus:ring-0` self-test), plus first/last interactive control and min/max slider clipping checks across all 9 tool cards in `en` and `ar`.
+- **Skip-to-content link**, **route-change focus + `document.title` updates**, and **disclosure `Escape` focus return** verified across Chromium, Firefox, and WebKit (`e2e/workflows.spec.ts`).
+- **Lighthouse Accessibility median score of `100`** (mobile & desktop across `en`, `ar`, and `ru`) and **`eslint-plugin-jsx-a11y`** at error level.
+
+## Known Limitations
+
+- **Client-side limits**: Enforced memory bounds are 20 PDFs / 50 MB each / 100 MB combined, 20 MB / 20 MP for images, 100 MB for extension renames, and 5,000,000 characters for text tools (100,000-character preview cap with full Copy/Download).
+- **Locale-chunk failure fallback**: Arabic (`ar`) and Russian (`ru`) translations load lazily (preloaded early via `<link rel="modulepreload">` when detected). If a locale chunk fails to download, `initI18n()` retries once after `300 ms` and then falls back to English without overwriting the stored `i18nextLng` preference, rendering an accessible `role="status"` English banner with **Retry** and **Dismiss** controls; failed language switches keep the active working language and show the same banner. If startup fails before React mounts, `src/main.tsx` renders a static reload-link fallback instead of a blank page.
+- **Bundled font subsets**: Only `.woff2` subsets for `cairo-arabic` (400–800), `cairo-latin` (400–800), and `inter-cyrillic` (400–700) are shipped (`src/fonts.css`), and `:root[lang='ar']` / `:root[lang='ru']` scope their font stacks to the active script. **Latin Extended, Greek, and Vietnamese glyphs fall back to the system font.**
+- **Large `<textarea>` layout pauses**: Text tools show a non-blocking warning above 1,000,000 characters, though native `<textarea>` layout for multi-MB single-line strings can still pause briefly (notably ~3.4 s in WebKit for 3 MB Base64 even though app-owned encoding completes in `< 100 ms`).
+- **Format scope**: Image Converter flattens animated GIFs to the first frame, Extension Changer renames only the filename extension without transcoding, and encrypted PDFs cannot be merged.
+- **QR capacity**: Fixed to level H single-segment mode (`3,057` numeric, `1,852` alphanumeric, or `1,273` UTF-8 bytes) without mixed-mode optimization.
+- **Word Counter & browser ICU**: Fast-path counting runs on a verified 1,710-code-point whitelist and delegates all other scalar values to `Intl.Segmenter`, so counts for rare scripts may vary slightly by browser ICU; see [`docs/word-counter.md`](./docs/word-counter.md) for exact rules and benchmarks.
+- **Static host headers & WebP**: GitHub Pages does not apply `public/_headers` or `vercel.json` (`frame-ancestors`/`X-Frame-Options`), and WebP export is disabled automatically where `canvas.toBlob('image/webp')` is unsupported (such as Windows WebKit).
+- **Lighthouse CPU dependence & locale scope**: All Lighthouse medians reported in this repo are **English (`/`) unless explicitly stated**. Simulated 4x mobile CPU throttling scales directly with host CPU speed (`environment.benchmarkIndex`). On `Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz` (Windows x64), `v1.2.5` 5-run desktop medians reached `100` across all three languages (`en` LCP `215 ms` / `bmi 1722`, `ar` LCP `228 ms` / `bmi 1705`, `ru` LCP `224 ms` / `bmi 1720`), while 5-run mobile medians measured `en` `97–100` (LCP `769–777 ms`), `ar` `91–98` (LCP `776–783 ms`, CLS `0.012–0.0152`), and `ru` `87–98` (LCP `775–781 ms`, CLS `0.0055–0.0087`) depending on `benchmarkIndex` (`1695–1860.5`). The CI `lighthouse` job is non-blocking and CPU-dependent (see [`docs/testing.md`](./docs/testing.md)).
+
+## Contributing & License
+
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for setup and guidelines. Built by **Adel Mohamed** ([@Adel-dev-2001](https://github.com/Adel-dev-2001)) under the [MIT License](./LICENSE).

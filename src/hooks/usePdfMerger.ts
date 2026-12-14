@@ -1,12 +1,14 @@
-import { useState, useRef } from "react";
-import { UploadedPDF } from "../types/pdf";
-import { pdfService } from "../services/pdfService";
-import { downloadService } from "../services/downloadService";
-import { useTranslation } from "react-i18next";
+import { useRef, useState } from 'react';
 
-const MAX_PDF_COUNT = 20;
-const MAX_PDF_FILE_BYTES = 50 * 1024 * 1024;
-const MAX_TOTAL_PDF_BYTES = 100 * 1024 * 1024;
+import { useTranslation } from 'react-i18next';
+
+import { FILE_LIMITS, isValidFileSize } from '@/lib/fileLimits';
+import { createUniqueId } from '@/lib/id';
+import { downloadBlob } from '@/services/downloadService';
+import { mergePdfs, PdfMergeError } from '@/services/pdfService';
+
+import type { UploadedPDF } from '@/types/pdf';
+import type { ChangeEvent } from 'react';
 
 export function usePdfMerger() {
   const [files, setFiles] = useState<UploadedPDF[]>([]);
@@ -16,7 +18,10 @@ export function usePdfMerger() {
   const { t } = useTranslation();
 
   const isValidPdf = (file: File) => {
-    return file.type === "application/pdf" || file.name.toLowerCase().endsWith('.pdf');
+    return (
+      file.type === 'application/pdf' ||
+      file.name.toLowerCase().endsWith('.pdf')
+    );
   };
 
   const addFiles = (selectedFiles: FileList | null) => {
@@ -26,77 +31,102 @@ export function usePdfMerger() {
 
     for (const file of Array.from(selectedFiles || [])) {
       if (!isValidPdf(file)) {
-        warnings.push(t("pdfTools.invalidType"));
+        warnings.push(t('pdfTools.invalidType'));
         continue;
       }
-      if (file.size <= 0 || file.size > MAX_PDF_FILE_BYTES) {
-        warnings.push(t("pdfTools.fileTooLarge"));
+      if (!isValidFileSize(file.size, FILE_LIMITS.pdf.maxFileBytes)) {
+        warnings.push(t('pdfTools.fileTooLarge'));
         continue;
       }
-      if (files.length + accepted.length >= MAX_PDF_COUNT) {
-        warnings.push(t("pdfTools.tooManyFiles"));
+      if (files.length + accepted.length >= FILE_LIMITS.pdf.maxFiles) {
+        warnings.push(t('pdfTools.tooManyFiles'));
         break;
       }
-      if (totalBytes + file.size > MAX_TOTAL_PDF_BYTES) {
-        warnings.push(t("pdfTools.totalTooLarge"));
+      if (totalBytes + file.size > FILE_LIMITS.pdf.maxTotalBytes) {
+        warnings.push(t('pdfTools.totalTooLarge'));
         continue;
       }
 
       accepted.push({
-        id: crypto.randomUUID(),
+        id: createUniqueId(),
         file,
       });
       totalBytes += file.size;
     }
 
-    if (accepted.length > 0) setFiles(prev => [...prev, ...accepted]);
-    setValidationError(warnings.length > 0 ? [...new Set(warnings)].join(" ") : null);
-    if (fileInputRef.current) fileInputRef.current.value = "";
+    if (accepted.length > 0) setFiles((prev) => [...prev, ...accepted]);
+    setValidationError(
+      warnings.length > 0 ? [...new Set(warnings)].join(' ') : null,
+    );
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     addFiles(e.target.files);
   };
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.dataTransfer && e.dataTransfer.files) {
-      addFiles(e.dataTransfer.files);
-    }
+  const handleFilesDrop = (droppedFiles: FileList) => {
+    addFiles(droppedFiles);
   };
 
   const removeFile = (id: string) => {
-    setFiles(prev => prev.filter(f => f.id !== id));
+    setFiles((prev) => prev.filter((f) => f.id !== id));
   };
 
-  const moveUp = (index: number) => {
-    if (index === 0) return;
-    setFiles(prev => {
-      const newFiles = [...prev];
-      const temp = newFiles[index - 1];
-      newFiles[index - 1] = newFiles[index];
-      newFiles[index] = temp;
-      return newFiles;
+  const moveFile = (from: number, to: number) => {
+    setFiles((prev) => {
+      if (
+        from < 0 ||
+        to < 0 ||
+        from >= prev.length ||
+        to >= prev.length ||
+        from === to
+      ) {
+        return prev;
+      }
+      const next = [...prev];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      return next;
     });
   };
 
-  const mergeAndDownload = async (onErrorText: string) => {
-    if (files.length < 2) return;
+  const mergeAndDownload = async () => {
+    if (files.length < FILE_LIMITS.pdf.minFiles) return;
     setIsProcessing(true);
+    setValidationError(null);
     try {
-      const rawFiles = files.map(f => f.file);
-      const pdfBytes = await pdfService.mergePdfs(rawFiles);
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      downloadService.downloadBlob(blob, `merged_${new Date().getTime()}.pdf`);
+      const rawFiles = files.map((f) => f.file);
+      const pdfBytes = await mergePdfs(rawFiles);
+      const blob = new Blob([new Uint8Array(pdfBytes)], {
+        type: 'application/pdf',
+      });
+      downloadBlob(blob, `merged_${Date.now()}.pdf`);
     } catch (error) {
-      console.error(error);
-      setValidationError(onErrorText);
+      if (error instanceof PdfMergeError) {
+        switch (error.code) {
+          case 'encrypted':
+            setValidationError(t('pdfTools.errorEncrypted'));
+            break;
+          case 'corrupt':
+            setValidationError(t('pdfTools.errorCorrupt'));
+            break;
+          case 'file_too_large':
+            setValidationError(t('pdfTools.fileTooLarge'));
+            break;
+          case 'total_too_large':
+            setValidationError(t('pdfTools.totalTooLarge'));
+            break;
+          case 'too_many_files':
+            setValidationError(t('pdfTools.tooManyFiles'));
+            break;
+          case 'too_few_files':
+            setValidationError(t('pdfTools.minFiles'));
+            break;
+        }
+      } else {
+        setValidationError(t('pdfTools.error'));
+      }
     } finally {
       setIsProcessing(false);
     }
@@ -108,10 +138,9 @@ export function usePdfMerger() {
     validationError,
     fileInputRef,
     handleFileChange,
-    handleDragOver,
-    handleDrop,
+    handleFilesDrop,
     removeFile,
-    moveUp,
+    moveFile,
     mergeAndDownload,
   };
 }

@@ -4,6 +4,7 @@ node_modules/
 .pnp.js
 
 # Build outputs
+dist/
 build/
 out/
 
@@ -22,6 +23,9 @@ pnpm-debug.log*
 # Test coverage
 coverage/
 *.lcov
+playwright-report/
+test-results/
+.lighthouseci/
 
 # IDE and editors
 .vscode/*

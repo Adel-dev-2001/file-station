@@ -1,10 +1,55 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
 
+/* Script-scoped metric fallbacks match Cairo (Latin/Arabic) and Inter (Cyrillic) to prevent swap CLS. */
+@font-face {
+  font-family: 'Cairo Fallback';
+  src: local('Arial'), local('Segoe UI');
+  size-adjust: 95%;
+  ascent-override: 112%;
+  descent-override: 44%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cairo Arabic Fallback';
+  src: local('Arial'), local('Segoe UI');
+  size-adjust: 132%;
+  ascent-override: 112%;
+  descent-override: 44%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF,
+    U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4,
+    U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24,
+    U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47,
+    U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59,
+    U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A,
+    U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89,
+    U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Segoe UI');
+  size-adjust: 115%;
+  ascent-override: 90%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 @theme {
-  --font-sans: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
-  
+  --font-sans:
+    'Cairo', 'Cairo Arabic', 'Inter', 'Cairo Fallback', 'Cairo Arabic Fallback',
+    'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+
   --color-primary-50: #fff1f2;
   --color-primary-100: #ffe4e6;
   --color-primary-200: #fecdd3;
@@ -15,14 +60,164 @@
   --color-primary-700: #be123c;
   --color-primary-800: #9f1239;
   --color-primary-900: #881337;
-  
+
+  --color-page: #0b0c0e;
+  --color-surface: #16181d;
+  --color-surface-raised: #0f1115;
+
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
-  --radius-3xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+/* Scope non-English UI font stacks to their active script so ar/ru pages do not fetch 4 extra cairo-latin weights for acronyms like PDF/JSON. */
+:root[lang='ar'] {
+  --font-sans:
+    'Cairo Arabic', 'Cairo Arabic Fallback', 'Cairo Fallback', ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+:root[lang='ru'] {
+  --font-sans:
+    'Inter', 'Inter Fallback', 'Cairo Fallback', ui-sans-serif, system-ui,
+    sans-serif;
+}
+
+:root {
+  --slider-track: #e5e7eb;
+}
+
+.dark {
+  --slider-track: rgb(255 255 255 / 0.14);
+}
+
+/* Reserve scrollbar space so centered layouts do not shift horizontally when content grows. */
+html {
+  color-scheme: light;
+  scrollbar-gutter: stable;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-sans);
-  @apply bg-gray-50 text-gray-900 dark:bg-[#0B0C0E] dark:text-white transition-colors duration-300;
+  @apply bg-gray-50 text-gray-900 transition-colors duration-300 dark:bg-page dark:text-white;
+}
+
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.range-slider:focus-visible {
+  outline: 2px solid var(--slider-accent, var(--color-primary-600));
+  outline-offset: 4px;
+}
+
+.range-slider::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-accent, var(--color-primary-600)) 0%,
+    var(--slider-accent, var(--color-primary-600)) var(--value, 0%),
+    var(--slider-track) var(--value, 0%),
+    var(--slider-track) 100%
+  );
+}
+
+[dir='rtl'] .range-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to left,
+    var(--slider-accent, var(--color-primary-600)) 0%,
+    var(--slider-accent, var(--color-primary-600)) var(--value, 0%),
+    var(--slider-track) var(--value, 0%),
+    var(--slider-track) 100%
+  );
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: -0.3125rem;
+  border-radius: 9999px;
+  background-color: var(--slider-accent, var(--color-primary-600));
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 120ms ease;
+}
+
+.range-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+.range-slider::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--slider-track);
+}
+
+.range-slider::-moz-range-progress {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--slider-accent, var(--color-primary-600));
+}
+
+.range-slider::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 9999px;
+  background-color: var(--slider-accent, var(--color-primary-600));
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 120ms ease;
+}
+
+.range-slider:hover::-moz-range-thumb {
+  transform: scale(1.08);
+}
+
+/* Defer layout and shaping of off-screen home sections until scrolled near the viewport. */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Content stays visible (opacity: 1) by default; JS only adds a subtle motion enhancement on scroll. */
+.reveal-section {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-section.is-revealed {
+    animation: reveal-rise 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .reveal-section,
+  .reveal-section.is-revealed {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
 }

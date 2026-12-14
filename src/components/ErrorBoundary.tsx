@@ -1,5 +1,11 @@
-import React, { Component, ErrorInfo, ReactNode } from "react";
-import { AlertOctagon, RotateCcw, Home } from "lucide-react";
+import { Component } from 'react';
+
+import { AlertOctagon, Home, RotateCcw } from 'lucide-react';
+
+import { Button } from '@/components/ui/Button';
+import i18n from '@/i18n';
+
+import type { ErrorInfo, ReactNode } from 'react';
 
 interface Props {
   children: ReactNode;
@@ -21,12 +27,12 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error("Uncaught application error:", error, errorInfo);
+    console.error('Uncaught application error:', error, errorInfo);
   }
 
   private handleReset = () => {
     this.setState({ hasError: false, error: null });
-    window.location.href = "/";
+    window.location.href = import.meta.env.BASE_URL;
   };
 
   private handleReload = () => {
@@ -36,40 +42,45 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-gray-50 dark:bg-[#0B0C0E] flex items-center justify-center p-4 text-gray-900 dark:text-white">
-          <div className="max-w-md w-full bg-white dark:bg-[#16181D] border border-gray-200 dark:border-white/10 rounded-3xl p-8 text-center shadow-xl space-y-6">
-            <div className="w-16 h-16 bg-red-500/10 text-red-500 rounded-2xl flex items-center justify-center mx-auto">
-              <AlertOctagon className="w-8 h-8" />
+        <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4 text-gray-900 dark:bg-page dark:text-white">
+          <div className="w-full max-w-md space-y-6 rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-xl dark:border-white/10 dark:bg-surface">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10 text-red-500">
+              <AlertOctagon className="h-8 w-8" aria-hidden="true" />
             </div>
-            
+
             <div className="space-y-2">
-              <h1 className="text-2xl font-bold tracking-tight">Something went wrong</h1>
+              <h1 className="text-2xl font-bold tracking-tight">
+                {i18n.t('errorBoundary.title')}
+              </h1>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                An unexpected error occurred. You can reload the page or return to the homepage.
+                {i18n.t('errorBoundary.desc')}
               </p>
             </div>
 
-            {this.state.error?.message && (
-              <div className="bg-gray-100 dark:bg-white/5 rounded-xl p-3 text-xs font-mono text-red-500 dark:text-red-400 truncate text-start">
+            {import.meta.env.DEV && this.state.error?.message && (
+              <div className="truncate rounded-xl bg-gray-100 p-3 text-start font-mono text-xs text-red-600 dark:bg-white/5 dark:text-red-400">
                 {this.state.error.message}
               </div>
             )}
 
             <div className="flex gap-3">
-              <button
+              <Button
                 onClick={this.handleReload}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-4 rounded-xl transition-colors text-sm"
+                size="lg"
+                className="flex-1 gap-2 rounded-xl px-4"
               >
-                <RotateCcw className="w-4 h-4" />
-                Reload
-              </button>
-              <button
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                {i18n.t('errorBoundary.reload')}
+              </Button>
+              <Button
                 onClick={this.handleReset}
-                className="flex-1 inline-flex items-center justify-center gap-2 border border-gray-200 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/5 text-gray-700 dark:text-gray-300 font-semibold py-3 px-4 rounded-xl transition-colors text-sm"
+                variant="outline"
+                size="lg"
+                className="flex-1 gap-2 rounded-xl px-4"
               >
-                <Home className="w-4 h-4" />
-                Homepage
-              </button>
+                <Home className="h-4 w-4" aria-hidden="true" />
+                {i18n.t('errorBoundary.home')}
+              </Button>
             </div>
           </div>
         </div>
@@ -79,4 +90,3 @@ export class ErrorBoundary extends Component<Props, State> {
     return this.props.children;
   }
 }
-

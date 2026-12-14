@@ -1,14 +1,21 @@
 {
   "name": "file-station",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.2.5",
   "type": "module",
-  "description": "An enterprise-grade, 100% client-side file and developer utilities platform with zero server uploads.",
+  "description": "Privacy-first, client-side file and developer utilities that run entirely in the browser.",
   "author": "Adel Mohamed (https://github.com/Adel-dev-2001)",
   "license": "MIT",
+  "homepage": "https://adel-dev-2001.github.io/file-station/",
+  "bugs": {
+    "url": "https://github.com/Adel-dev-2001/file-station/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Adel-dev-2001/file-station.git"
+  },
+  "engines": {
+    "node": ">=20.19"
   },
   "keywords": [
     "react",
@@ -23,17 +30,27 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "lint": "tsc --noEmit",
-    "test": "node --test test/*.test.mjs"
+    "build": "vite build && node scripts/prerender.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "verify:wordclasses": "node scripts/verify-word-classes.mjs",
+    "bench": "node scripts/bench-text.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "e2e": "playwright test --project=chromium",
+    "e2e:all": "playwright test",
+    "e2e:install": "playwright install --with-deps chromium",
+    "lighthouse": "lhci autorun --config=lighthouserc.json && lhci autorun --config=lighthouserc.json --collect.settings.preset=desktop",
+    "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/cairo": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
     "clsx": "^2.1.1",
     "i18next": "^26.2.0",
-    "i18next-browser-languagedetector": "^8.2.1",
     "lucide-react": "^0.546.0",
-    "motion": "^12.23.24",
     "pdf-lib": "^1.17.1",
     "qrcode.react": "^4.2.0",
     "react": "^19.0.1",
@@ -43,14 +60,29 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "^9.26.0",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "^4.1.14",
     "@types/node": "^22.14.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.0.4",
-    "autoprefixer": "^10.4.21",
+    "eslint": "^9.26.0",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "globals": "^16.1.0",
+    "prettier": "^3.5.3",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.1.14",
     "typescript": "~5.8.2",
-    "vite": "^6.2.3"
+    "typescript-eslint": "^8.32.1",
+    "vite": "^6.2.3",
+    "vitest": "^4.1.12"
   }
 }

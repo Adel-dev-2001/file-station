@@ -1,18 +1,37 @@
 {
-  "name": "File Station - File & Developer Tools",
+  "id": "./",
+  "name": "File Station",
   "short_name": "FileStation",
-  "description": "Fast, private and secure browser-based tools for files and text. Zero server uploads.",
+  "description": "Privacy-first, client-side file and developer utilities that run entirely in the browser.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0F1115",
   "theme_color": "#0F1115",
   "icons": [
     {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
-

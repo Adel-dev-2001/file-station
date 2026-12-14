@@ -1,20 +1,45 @@
-import { useState, useRef, useEffect } from "react";
-import { UploadedFile, OutputFormat } from "../types/image";
-import { imageService } from "../services/imageService";
-import { downloadService } from "../services/downloadService";
+import { useEffect, useMemo, useRef, useState } from 'react';
 
-const MAX_IMAGE_FILE_BYTES = 20 * 1024 * 1024;
+import { useTranslation } from 'react-i18next';
+
+import { extractFileExtension, getConvertedBaseName } from '@/lib/extension';
+import { FILE_LIMITS } from '@/lib/fileLimits';
+import { downloadBlob } from '@/services/downloadService';
+import {
+  convertImage,
+  supportsCanvasFormat,
+  UnsupportedOutputFormatError,
+} from '@/services/imageService';
+
+import type { OutputFormat, UploadedFile } from '@/types/image';
+import type { ChangeEvent } from 'react';
+
 const ALLOWED_IMAGE_TYPES = new Set([
-  "image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp",
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/bmp',
+]);
+
+const ALLOWED_IMAGE_EXTENSIONS = new Set([
+  'jpg',
+  'jpeg',
+  'png',
+  'webp',
+  'gif',
+  'bmp',
 ]);
 
 export function useImageConverter() {
+  const { t } = useTranslation();
   const [selectedFile, setSelectedFile] = useState<UploadedFile | null>(null);
-  const [outputFormat, setOutputFormat] = useState<OutputFormat>("image/png");
+  const [outputFormat, setOutputFormat] = useState<OutputFormat>('image/png');
   const [quality, setQuality] = useState(90);
   const [isConverting, setIsConverting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const webpSupported = useMemo(() => supportsCanvasFormat('image/webp'), []);
 
   useEffect(() => {
     const previewUrl = selectedFile?.previewUrl;
@@ -23,17 +48,20 @@ export function useImageConverter() {
     };
   }, [selectedFile?.previewUrl]);
 
-  const handleValidFile = (file: File, invalidFileErrorText: string, tooLargeErrorText: string) => {
-    const extension = file.name.split(".").pop()?.toLowerCase();
-    const supportedByExtension = new Set(["jpg", "jpeg", "png", "webp", "gif", "bmp"]).has(extension || "");
+  const handleValidFile = (file: File) => {
+    const extension = extractFileExtension(file.name).toLowerCase();
+    const supportedByExtension = ALLOWED_IMAGE_EXTENSIONS.has(extension);
     const supportedByType = ALLOWED_IMAGE_TYPES.has(file.type);
 
-    if (file.size <= 0 || (!supportedByType && !(file.type === "" && supportedByExtension))) {
-      setError(invalidFileErrorText);
+    if (
+      file.size <= 0 ||
+      (!supportedByType && !(file.type === '' && supportedByExtension))
+    ) {
+      setError(t('imageConverter.invalidFile'));
       return;
     }
-    if (file.size > MAX_IMAGE_FILE_BYTES) {
-      setError(tooLargeErrorText);
+    if (file.size > FILE_LIMITS.image.maxFileBytes) {
+      setError(t('imageConverter.tooLarge'));
       return;
     }
 
@@ -42,23 +70,16 @@ export function useImageConverter() {
     setSelectedFile({ file, previewUrl });
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, invalidFileErrorText: string, tooLargeErrorText: string) => {
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
-      handleValidFile(e.target.files[0], invalidFileErrorText, tooLargeErrorText);
+      handleValidFile(e.target.files[0]);
     }
-    e.target.value = "";
+    e.target.value = '';
   };
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
-
-  const handleDrop = (e: React.DragEvent, invalidFileErrorText: string, tooLargeErrorText: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      handleValidFile(e.dataTransfer.files[0], invalidFileErrorText, tooLargeErrorText);
+  const handleFilesDrop = (files: FileList) => {
+    if (files.length > 0) {
+      handleValidFile(files[0]);
     }
   };
 
@@ -66,42 +87,51 @@ export function useImageConverter() {
     setSelectedFile(null);
     setError(null);
     if (fileInputRef.current) {
-      fileInputRef.current.value = "";
+      fileInputRef.current.value = '';
     }
   };
 
-  const convert = async (canvasErrorText: string) => {
+  const convert = async () => {
     if (!selectedFile) return;
     setIsConverting(true);
     setError(null);
     try {
-      const blob = await imageService.convertImage(selectedFile.previewUrl, outputFormat, quality);
-      const baseName = selectedFile.file.name.replace(/\.[^/.]+$/, "");
-      const ext = outputFormat === "image/jpeg" ? "jpg" : outputFormat === "image/png" ? "png" : "webp";
-      downloadService.downloadBlob(blob, `${baseName}_converted.${ext}`);
+      const blob = await convertImage(
+        selectedFile.previewUrl,
+        outputFormat,
+        quality,
+      );
+      const baseName = getConvertedBaseName(selectedFile.file.name, 'image');
+      const ext =
+        outputFormat === 'image/jpeg'
+          ? 'jpg'
+          : outputFormat === 'image/png'
+            ? 'png'
+            : 'webp';
+      downloadBlob(blob, `${baseName}_converted.${ext}`);
     } catch (err) {
-      console.error(err);
-      setError(canvasErrorText);
+      if (err instanceof UnsupportedOutputFormatError) {
+        setError(t('imageConverter.webpUnsupported'));
+      } else {
+        setError(t('imageConverter.canvasError'));
+      }
     } finally {
       setIsConverting(false);
     }
   };
 
-  const clearError = () => setError(null);
-
   return {
     selectedFile,
     outputFormat,
     setOutputFormat,
+    webpSupported,
     quality,
     setQuality,
     isConverting,
     error,
-    clearError,
     fileInputRef,
     handleFileChange,
-    handleDragOver,
-    handleDrop,
+    handleFilesDrop,
     removeFile,
     convert,
   };

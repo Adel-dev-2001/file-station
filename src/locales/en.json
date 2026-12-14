@@ -1,0 +1,342 @@
+{
+  "nav": {
+    "cat": {
+      "documents": "Documents & Files",
+      "developer": "Developer Tools",
+      "utilities": "Utilities"
+    },
+    "home": "Home",
+    "pdfTools": "PDF Merge",
+    "imageConverter": "Image Converter",
+    "extensionTools": "Extension Changer",
+    "qrGenerator": "QR Code Generator",
+    "base64Tool": "Base64 Encoder/Decoder",
+    "urlTool": "URL Encoder/Decoder",
+    "jsonTool": "JSON Formatter",
+    "passGen": "Password Generator",
+    "wordCount": "Word Counter",
+    "primaryNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "footerNav": "Footer navigation",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "selectLanguage": "Select language",
+    "switchLanguage": "Switch language"
+  },
+  "common": {
+    "startUsing": "Start Using",
+    "mitLicense": "Released under the MIT License",
+    "fileStation": "File Station",
+    "settings": "Settings",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "support": "Support",
+    "switchToLightMode": "Switch to light mode",
+    "switchToDarkMode": "Switch to dark mode",
+    "loadingPage": "Loading page",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme",
+    "themeSystem": "System theme",
+    "switchToSystemMode": "Switch to system theme",
+    "skipToContent": "Skip to main content",
+    "downloadBtn": "Download",
+    "outputTruncated": "Preview truncated to the first {{shown}} of {{total}} characters for performance. Use Copy or Download for the full result.",
+    "largeInputWarning": "Large input (over {{threshold}} characters). Some browsers may pause briefly while updating or scrolling the text box.",
+    "inputTooLarge": "Input exceeds the {{max}} character limit.",
+    "copyFailed": "Could not copy to clipboard. Select the text and copy manually."
+  },
+  "meta": {
+    "home": {
+      "description": "Merge PDFs, convert images, generate QR codes, format JSON, and run everyday file and text utilities locally in your browser without uploads."
+    }
+  },
+  "home": {
+    "tag": "Runs locally in your browser",
+    "title1": "Everything you need to manage",
+    "title2": "your files in one place.",
+    "subtitle": "Merge PDFs, convert supported images, and use practical browser-based tools for everyday files and text. File contents for the implemented tools are processed locally in your browser.",
+    "features": {
+      "pdf": {
+        "title": "PDF Merger",
+        "desc": "Combine multiple PDF files in a chosen order directly in your browser."
+      },
+      "image": {
+        "title": "Image Converter",
+        "desc": "Convert supported images to PNG, JPG, or WEBP and adjust image quality. Animated GIFs are flattened to the first frame."
+      },
+      "extension": {
+        "title": "Extension Changer",
+        "desc": "Change a file name's extension only; this does not convert its internal format."
+      },
+      "qr": {
+        "title": "QR Generator",
+        "desc": "Easily generate custom colored QR codes for your URLs and text."
+      },
+      "base64": {
+        "title": "Base64 Tool",
+        "desc": "Encode and decode text strings to Base64 instantly."
+      },
+      "url": {
+        "title": "URL Encoder",
+        "desc": "Safely encode and decode URLs and URI components."
+      },
+      "json": {
+        "title": "JSON Formatter",
+        "desc": "Format, validate, and beautify your JSON data."
+      },
+      "pass": {
+        "title": "Password Generator",
+        "desc": "Create strong, secure, and customizable random passwords."
+      },
+      "wordCountFeature": {
+        "title": "Text Counter",
+        "desc": "Count words, characters, and sentences in your text."
+      }
+    },
+    "why": {
+      "title": "Why choose File Station?",
+      "secureTitle": "Secure & Private",
+      "secureDesc": "All tools process files and text locally in your browser without uploading them to a server. Fonts and scripts are bundled with the site, so no third-party requests are made during use.",
+      "fastTitle": "Local Processing",
+      "fastDesc": "Files are processed directly on your device without waiting for uploads or downloads from a remote server.",
+      "freeTitle": "Free & Open Source",
+      "freeDesc": "Available under the MIT license with no accounts, paywalls, or usage quotas."
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "step1Title": "Choose a Tool",
+      "step1Desc": "Select the tool you need from our collection above.",
+      "step2Title": "Upload Files",
+      "step2Desc": "Drag & drop or select your files to begin processing.",
+      "step3Title": "Download Result",
+      "step3Desc": "Get your modified files instantly without waiting."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "q1": "Are my files secure?",
+      "a1": "All implemented tools process files and text locally in your browser. Nothing is uploaded to an application server, and all fonts and scripts are self-hosted.",
+      "q2": "Do I need to create an account?",
+      "a2": "No, File Station is designed to be used instantly without any registration or login required.",
+      "q3": "Is there a limit on file size?",
+      "a3": "Yes. To limit memory use, the PDF merger accepts up to 20 files (50 MB each, 100 MB total), the image converter accepts images up to 20 MB, and the extension tool accepts files up to 100 MB."
+    },
+    "pageTitle": "File Station | Private File Tools"
+  },
+  "pdfTools": {
+    "title": "Merge PDF Files",
+    "desc": "Add multiple PDF files, arrange them in any order, and merge them into a single PDF directly in your browser.",
+    "dropzoneTitle": "Click to select PDF files or drag them here",
+    "browse": "Browse files",
+    "selectedFiles": "Selected files",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "error": "An error occurred while merging files. Ensure files are not password protected.",
+    "minFiles": "You need at least two files to merge.",
+    "limits": "Limits: 20 PDFs maximum, 50 MB per file, 100 MB total.",
+    "invalidType": "Some files were skipped because they are not PDFs.",
+    "fileTooLarge": "Each PDF must be larger than zero and no larger than 50 MB.",
+    "tooManyFiles": "You can merge up to 20 PDF files at once.",
+    "totalTooLarge": "The combined size of selected PDFs cannot exceed 100 MB.",
+    "merging": "Merging files...",
+    "mergeBtn": "Merge and Download",
+    "errorEncrypted": "One or more PDFs are password-protected and cannot be merged.",
+    "errorCorrupt": "One or more selected files could not be read as valid PDFs.",
+    "removeFile": "Remove file"
+  },
+  "imageConverter": {
+    "title": "Image Converter",
+    "desc": "Convert JPEG, PNG, WEBP, GIF, and BMP images to PNG, JPG, or WEBP directly in your browser. Animated GIFs are converted using their first frame.",
+    "dropzoneTitle": "Drag and drop your image here",
+    "dropzoneSub": "Or click to choose an image from your device (JPG, PNG, WEBP, GIF, BMP)",
+    "browse": "Browse files",
+    "remove": "Remove image",
+    "previewAlt": "Image preview",
+    "settings": "Conversion Settings",
+    "outputFormat": "Output Format",
+    "quality": "Image Quality",
+    "qualityInfo": "Reducing quality significantly decreases file size",
+    "converting": "Converting...",
+    "convertBtn": "Convert and save image",
+    "invalidFile": "Please select a supported image (JPEG, PNG, WEBP, GIF or BMP).",
+    "tooLarge": "Images must be no larger than 20 MB.",
+    "canvasError": "Image conversion failed. The image may be too large or unsupported.",
+    "webpUnsupported": "WebP encoding is not supported by this browser. Choose PNG or JPEG instead.",
+    "limits": "Maximum file size: 20 MB, up to 20 megapixels."
+  },
+  "extensionTools": {
+    "title": "Extension Changer",
+    "desc": "Rename the file extension of any local file directly in your browser without modifying or converting its internal data.",
+    "noteTitle": "Important Technical Note:",
+    "noteDesc": "This tool changes the file extension name itself (like .txt to .csv). However, it does not change the actual internal encoding. For true image conversion, use the Image Converter.",
+    "dropzoneTitle": "Choose any file to modify its extension",
+    "browse": "Browse",
+    "changeFile": "Change File",
+    "newExtension": "Enter new extension (no spaces)",
+    "example": "Example: pdf, docx, mp4, csv",
+    "saveBtn": "Save with new extension",
+    "invalidFile": "Please choose a non-empty file.",
+    "fileTooLarge": "This tool accepts files up to 100 MB.",
+    "invalidExtension": "Use 1-12 letters or numbers for the new extension.",
+    "error": "An error occurred while modifying the file.",
+    "limits": "Maximum file size: 100 MB."
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: {{date}}",
+    "intro": "Welcome to File Station. By accessing our website and using our services, you agree to comply with and be bound by the following terms and conditions.",
+    "s1": {
+      "title": "1. Use of Service",
+      "body": "Our services are provided \"as is\" without any warranties. You agree to use the services only for lawful purposes and in accordance with these Terms."
+    },
+    "s2": {
+      "title": "2. Data Privacy",
+      "body": "All implemented tools process selected files and text locally in your browser. The application does not upload files to a server, and fonts and scripts are self-hosted with the site."
+    },
+    "s3": {
+      "title": "3. Modifications",
+      "body": "We reserve the right to modify these terms at any time. Continued use of the service constitutes your acceptance of such modifications."
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: {{date}}",
+    "intro": "This policy explains what data File Station processes and stores when you use the site.",
+    "s1": {
+      "title": "1. Local Processing",
+      "body": "File Station is a client-side web application. Selected files and text are processed in browser memory and are not uploaded to a server. All fonts and application assets are self-hosted."
+    },
+    "s2": {
+      "title": "2. Browser Storage & Tracking",
+      "body": "File Station does not use analytics, advertising scripts, or tracking cookies. Two localStorage keys are stored in your browser solely to remember your preferences: file-station-theme (theme choice) and i18nextLng (selected language)."
+    },
+    "s3": {
+      "title": "3. Changes to Privacy Policy",
+      "body": "We may update our Privacy Policy occasionally. We will notify you of any changes by posting the new Privacy Policy on this page."
+    }
+  },
+  "support": {
+    "title": "Support & Contact",
+    "desc": "Need help with File Station? Read common answers in the FAQ or report bugs and feature requests on GitHub.",
+    "faqTitle": "Check out our FAQ",
+    "faqDesc": "Many common questions are answered in our FAQ section on the home page.",
+    "contactTitle": "Contact Us",
+    "contactDesc": "If you encounter a bug or have a feature request, please open an issue on GitHub.",
+    "viewFaq": "View FAQ",
+    "githubIssues": "GitHub Issues"
+  },
+  "qrGenerator": {
+    "title": "QR Code Generator",
+    "desc": "Generate customizable PNG QR codes for URLs and text locally in your browser with color, size, and contrast checks.",
+    "inputPlaceholder": "Enter text or URL here...",
+    "color": "QR Color",
+    "bgColor": "Background Color",
+    "size": "Size",
+    "download": "Download QR Code",
+    "inputLabel": "Text or URL",
+    "contrastWarning": "Low contrast or inverted colors may prevent some scanners from reading this QR code. Use a darker foreground on a lighter background.",
+    "emptyPreview": "Enter text or a URL to generate a QR code",
+    "byteCount": "{{used}} / {{max}} bytes",
+    "charCount": "{{used}} / {{max}} chars",
+    "tooLong": "Input exceeds the {{max}}-byte capacity for high error-correction QR codes. Shorten the text to generate a code.",
+    "tooLongChars": "Input exceeds the {{max}}-character capacity for high error-correction QR codes in this mode. Shorten the text to generate a code.",
+    "renderError": "Could not generate a QR code for this input. Try shortening the text.",
+    "canvasAriaLabel": "Generated QR code"
+  },
+  "base64Tool": {
+    "title": "Base64 Encoder / Decoder",
+    "desc": "Quickly encode or decode your text and data to Base64 format locally in your browser.",
+    "modeEncode": "Encode",
+    "modeDecode": "Decode",
+    "inputLabel": "Input string",
+    "inputPlaceholderText": "Enter text here...",
+    "outputLabel": "Output",
+    "outputPlaceholder": "Result will appear here...",
+    "errorDecode": "Invalid Base64 string",
+    "copyBtn": "Copy to clipboard",
+    "copied": "Copied!",
+    "swapMode": "Switch encode and decode mode"
+  },
+  "urlTool": {
+    "title": "URL Encoder / Decoder",
+    "desc": "Safely encode and decode URLs and URI components to ensure they transfer properly over the internet.",
+    "modeEncode": "Encode",
+    "modeDecode": "Decode",
+    "inputLabel": "Input URL or Text",
+    "inputPlaceholderText": "Enter URL or text here...",
+    "outputLabel": "Result",
+    "outputPlaceholder": "Result will appear here...",
+    "errorDecode": "Invalid URL encoding",
+    "copyBtn": "Copy to clipboard",
+    "copied": "Copied!",
+    "swapMode": "Switch encode and decode mode"
+  },
+  "jsonTool": {
+    "title": "JSON Formatter & Validator",
+    "desc": "Format, minify, and validate JSON data locally in your browser while preserving numbers, escapes, and key order.",
+    "inputPlaceholder": "Paste your JSON here...",
+    "formatBtn": "Format JSON",
+    "minifyBtn": "Minify JSON",
+    "error": "Invalid JSON",
+    "errorWithPosition": "Line {{line}}, column {{column}}: {{reason}}",
+    "reasonMissingValue": "Missing value.",
+    "reasonTrailingComma": "Trailing comma is not allowed in JSON.",
+    "reasonUnexpectedToken": "Unexpected token.",
+    "reasonMismatchedBracket": "Mismatched closing bracket.",
+    "reasonMissingBracket": "Missing closing bracket.",
+    "reasonUnterminatedString": "Unterminated string literal.",
+    "reasonInvalidEscape": "Invalid escape sequence in string.",
+    "reasonControlCharacter": "Unescaped control character in string.",
+    "reasonInvalidNumber": "Invalid number format.",
+    "reasonTrailingCharacters": "Unexpected trailing characters after JSON value.",
+    "reasonUnexpectedEnd": "Unexpected end of JSON input.",
+    "valid": "Valid JSON",
+    "copyBtn": "Copy",
+    "copied": "Copied!",
+    "inputLabel": "JSON input",
+    "outputLabel": "Output"
+  },
+  "passGen": {
+    "title": "Strong Password Generator",
+    "desc": "Generate cryptographically random passwords locally in your browser with customizable length and character sets.",
+    "length": "Password Length",
+    "uppercase": "Include Uppercase (A-Z)",
+    "lowercase": "Include Lowercase (a-z)",
+    "numbers": "Include Numbers (0-9)",
+    "symbols": "Include Symbols (!@#$)",
+    "generateBtn": "Generate Password",
+    "copyBtn": "Copy to clipboard",
+    "copied": "Copied!",
+    "noGroupSelected": "Select at least one character group to generate a password.",
+    "regenerateBtn": "Regenerate password"
+  },
+  "wordCount": {
+    "title": "Word & Character Counter",
+    "desc": "Count words, characters, sentences, and paragraphs locally in your browser across English, Arabic, and Russian text.",
+    "inputPlaceholder": "Type or paste your text here...",
+    "words": "Words",
+    "chars": "Characters",
+    "charsNoSpaces": "Characters (no spaces)",
+    "sentences": "Sentences",
+    "paragraphs": "Paragraphs",
+    "clearBtn": "Clear text",
+    "inputLabel": "Text input"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "desc": "An unexpected error occurred. You can reload the page or return to the homepage.",
+    "reload": "Reload",
+    "home": "Homepage"
+  },
+  "localeError": {
+    "message": "Could not load the {{language}} translation. Continuing in {{current}}.",
+    "retry": "Retry",
+    "retrying": "Retrying...",
+    "dismiss": "Dismiss notification"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "heading": "404 - Page Not Found",
+    "desc": "The page you requested does not exist or may have moved.",
+    "backHome": "Back to Home"
+  }
+}
