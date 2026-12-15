@@ -5,7 +5,10 @@
 /* Script-scoped metric fallbacks match Cairo (Latin/Arabic) and Inter (Cyrillic) to prevent swap CLS. */
 @font-face {
   font-family: 'Cairo Fallback';
-  src: local('Arial'), local('Segoe UI');
+  src:
+    local('Arial'), local('Liberation Sans'), local('Helvetica Neue'),
+    local('Helvetica'), local('Nimbus Sans'), local('Roboto'),
+    local('Noto Sans'), local('Ubuntu'), local('DejaVu Sans'), local('Segoe UI');
   size-adjust: 95%;
   ascent-override: 112%;
   descent-override: 44%;
@@ -18,7 +21,9 @@
 
 @font-face {
   font-family: 'Cairo Arabic Fallback';
-  src: local('Arial'), local('Segoe UI');
+  src:
+    local('Arial'), local('Liberation Sans'), local('Noto Sans Arabic'),
+    local('DejaVu Sans'), local('Segoe UI');
   size-adjust: 132%;
   ascent-override: 112%;
   descent-override: 44%;
@@ -37,7 +42,10 @@
 
 @font-face {
   font-family: 'Inter Fallback';
-  src: local('Arial'), local('Segoe UI');
+  src:
+    local('Arial'), local('Liberation Sans'), local('Helvetica Neue'),
+    local('Helvetica'), local('Nimbus Sans'), local('Roboto'),
+    local('Noto Sans'), local('Ubuntu'), local('DejaVu Sans'), local('Segoe UI');
   size-adjust: 115%;
   ascent-override: 90%;
   descent-override: 23%;
