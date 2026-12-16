@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { COPYRIGHT_YEAR } from '@/lib/legalMeta';
+import { normalizePathname } from '@/routes';
 
 export interface FooterProps {
   pathname: string;
@@ -9,6 +10,7 @@ export interface FooterProps {
 
 export function Footer({ pathname }: FooterProps) {
   const { t } = useTranslation();
+  const normalizedPathname = normalizePathname(pathname);
 
   return (
     <footer className="mt-auto border-t border-gray-200 bg-gray-50 py-6 transition-colors duration-300 dark:border-white/5 dark:bg-page">
@@ -22,21 +24,25 @@ export function Footer({ pathname }: FooterProps) {
         >
           <Link
             to="/terms"
-            aria-current={pathname === '/terms' ? 'page' : undefined}
+            aria-current={normalizedPathname === '/terms' ? 'page' : undefined}
             className="rounded transition-colors hover:text-primary-600 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none dark:hover:text-primary-400"
           >
             {t('common.terms')}
           </Link>
           <Link
             to="/privacy"
-            aria-current={pathname === '/privacy' ? 'page' : undefined}
+            aria-current={
+              normalizedPathname === '/privacy' ? 'page' : undefined
+            }
             className="rounded transition-colors hover:text-primary-600 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none dark:hover:text-primary-400"
           >
             {t('common.privacy')}
           </Link>
           <Link
             to="/support"
-            aria-current={pathname === '/support' ? 'page' : undefined}
+            aria-current={
+              normalizedPathname === '/support' ? 'page' : undefined
+            }
             className="rounded transition-colors hover:text-primary-600 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none dark:hover:text-primary-400"
           >
             {t('common.support')}

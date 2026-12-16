@@ -8,6 +8,7 @@ import {
   findRouteByPath,
   getRoutesByCategory,
   NAV_CATEGORIES,
+  normalizePathname,
 } from '@/routes';
 import routesMeta from '@/routes.meta.json';
 
@@ -57,6 +58,9 @@ describe('routes manifest', () => {
     expect(findRouteByPath('/pdf-tools')?.path).toBe('/pdf-tools');
     expect(findRouteByPath('/pdf-tools/')?.path).toBe('/pdf-tools');
     expect(findRouteByPath('/does-not-exist')).toBeUndefined();
+    expect(normalizePathname('/')).toBe('/');
+    expect(normalizePathname('///')).toBe('/');
+    expect(normalizePathname('/terms/')).toBe('/terms');
   });
 
   it('populates every navigation category with routes that have icons, labels, and home cards', () => {
@@ -100,6 +104,9 @@ describe('routes manifest', () => {
       /<meta\s+name="twitter:title"\s+content="Price \$1 &amp; \$&amp; \$\$ Test"\s*\/>/,
     );
     expect(dollarHtml).toContain('content="Costs $0 with $\' literal tokens."');
+    expect(dollarHtml).toMatch(
+      /<meta\s+name="twitter:image:alt"\s+content="File Station - Private client-side file and developer utilities"\s*\/>/,
+    );
     expect(dollarHtml).toContain('<div id="root"></div>\n    <noscript>');
 
     const notFoundHtml = buildRouteHtml(template, {

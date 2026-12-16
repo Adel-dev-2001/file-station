@@ -21,10 +21,17 @@ describe('font subsets and formats', () => {
     }
   });
 
-  it('ships only woff2 files for cairo-arabic, cairo-latin, and inter-cyrillic in dist/', () => {
+  it('ships only woff2 files for cairo-arabic, cairo-latin, and inter-cyrillic in dist/', (ctx) => {
     const assetsDir = path.resolve(process.cwd(), 'dist', 'assets');
     if (!fs.existsSync(assetsDir)) {
-      return;
+      if (process.env.CI === 'true') {
+        expect.fail(
+          'dist/assets is missing in CI. Run `npm run build` before `npm test`.',
+        );
+      }
+      ctx.skip(
+        'dist/ not built; run `npm run build` before running this check',
+      );
     }
 
     const files = fs.readdirSync(assetsDir);

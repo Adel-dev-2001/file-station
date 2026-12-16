@@ -21,6 +21,7 @@ export function useMenus() {
       ) {
         setActiveDropdown(null);
         setIsLangMenuOpen(false);
+        setIsMobileMenuOpen(false);
       }
     }
 
@@ -29,15 +30,12 @@ export function useMenus() {
         return;
       }
 
-      const openControlId = activeDropdown
-        ? `nav-menu-${activeDropdown}`
-        : isLangMenuOpen
-          ? 'language-menu'
-          : isMobileMenuOpen
-            ? 'mobile-navigation'
-            : null;
+      const candidateIds: string[] = [];
+      if (isMobileMenuOpen) candidateIds.push('mobile-navigation');
+      if (activeDropdown) candidateIds.push(`nav-menu-${activeDropdown}`);
+      if (isLangMenuOpen) candidateIds.push('language-menu');
 
-      if (!openControlId) {
+      if (candidateIds.length === 0) {
         return;
       }
 
@@ -45,11 +43,15 @@ export function useMenus() {
       setIsLangMenuOpen(false);
       setIsMobileMenuOpen(false);
 
-      // Return focus to the disclosure trigger when closing via Escape.
-      const trigger = dropdownRef.current?.querySelector<HTMLButtonElement>(
-        `button[aria-controls="${openControlId}"]`,
-      );
-      trigger?.focus();
+      // Return focus to the visible disclosure trigger (skip hidden triggers after viewport resize).
+      const visibleTrigger = candidateIds
+        .map((id) =>
+          dropdownRef.current?.querySelector<HTMLButtonElement>(
+            `button[aria-controls="${id}"]`,
+          ),
+        )
+        .find((el) => el && el.getClientRects().length > 0);
+      visibleTrigger?.focus();
     }
 
     document.addEventListener('mousedown', handleClickOutside);
@@ -62,6 +64,7 @@ export function useMenus() {
 
   useEffect(() => {
     setActiveDropdown(null);
+    setIsLangMenuOpen(false);
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
 

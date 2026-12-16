@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { cn } from '@/lib/utils';
-import { getRoutesByCategory, NAV_CATEGORIES } from '@/routes';
+import {
+  getRoutesByCategory,
+  NAV_CATEGORIES,
+  normalizePathname,
+} from '@/routes';
 
 export interface MobileNavProps {
   pathname: string;
@@ -12,6 +16,7 @@ export interface MobileNavProps {
 
 export function MobileNav({ pathname, closeMenus }: MobileNavProps) {
   const { t } = useTranslation();
+  const normalizedPathname = normalizePathname(pathname);
 
   return (
     <nav
@@ -21,11 +26,11 @@ export function MobileNav({ pathname, closeMenus }: MobileNavProps) {
     >
       <Link
         to="/"
-        aria-current={pathname === '/' ? 'page' : undefined}
+        aria-current={normalizedPathname === '/' ? 'page' : undefined}
         onClick={closeMenus}
         className={cn(
           'flex items-center rounded-xl px-4 py-3 text-base font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none',
-          pathname === '/'
+          normalizedPathname === '/'
             ? 'bg-primary-500/10 text-primary-700 dark:text-primary-400'
             : 'text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-white/5',
         )}
@@ -41,7 +46,7 @@ export function MobileNav({ pathname, closeMenus }: MobileNavProps) {
           </div>
           {getRoutesByCategory(category.id).map((item) => {
             const IconComponent = item.icon;
-            const isCurrent = pathname === item.path;
+            const isCurrent = normalizedPathname === item.path;
             return (
               <Link
                 key={item.path}

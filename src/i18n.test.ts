@@ -227,16 +227,29 @@ describe('lazy i18n initialization, switching, and failure recovery', () => {
     expect(getLocaleLoadError()).toBe('ru');
   });
 
-  it('excludes non-default locale bundles from the initial landing JS chunk when dist/ exists', () => {
+  it('excludes non-default locale bundles from the initial landing JS chunk when dist/ exists', (ctx) => {
     const distDir = path.resolve(process.cwd(), 'dist');
     const indexPath = path.join(distDir, 'index.html');
     if (!fs.existsSync(indexPath)) {
-      return;
+      if (process.env.CI === 'true') {
+        expect.fail(
+          'dist/index.html is missing in CI. Run `npm run build` before `npm test`.',
+        );
+      }
+      ctx.skip(
+        'dist/ not built; run `npm run build` before running this check',
+      );
     }
 
     const indexHtml = fs.readFileSync(indexPath, 'utf8');
+    const rawBase = process.env.VITE_BASE_PATH || '/file-station/';
+    const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+    const escapedBase = normalizedBase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const entryMatch = indexHtml.match(
-      /<script\s+type="module"[^>]+src="\/file-station\/(assets\/index-[^"]+\.js)"/i,
+      new RegExp(
+        `<script\\s+type="module"[^>]+src="${escapedBase}(assets/index-[^"]+\\.js)"`,
+        'i',
+      ),
     );
     expect(entryMatch).not.toBeNull();
 

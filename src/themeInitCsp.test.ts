@@ -278,11 +278,18 @@ describe('inline theme-init CSP hash and locale preloading', () => {
     }
   });
 
-  it('matches the sha256 hash in built dist/ HTML files and headers and preloads real locale chunks', () => {
+  it('matches the sha256 hash in built dist/ HTML files and headers and preloads real locale chunks', (ctx) => {
     const distDir = path.resolve(process.cwd(), 'dist');
     const indexPath = path.join(distDir, 'index.html');
     if (!fs.existsSync(indexPath)) {
-      return;
+      if (process.env.CI === 'true') {
+        expect.fail(
+          'dist/index.html is missing in CI. Run `npm run build` before `npm test`.',
+        );
+      }
+      ctx.skip(
+        'dist/ not built; run `npm run build` before running this check',
+      );
     }
 
     expect(fs.existsSync(path.join(distDir, 'theme-init.js'))).toBe(false);
@@ -301,6 +308,8 @@ describe('inline theme-init CSP hash and locale preloading', () => {
       path.join(distDir, '404.html'),
     ];
 
+    const rawBase = process.env.VITE_BASE_PATH || '/file-station/';
+    const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
     const assets = fs.readdirSync(path.join(distDir, 'assets'));
     const arAsset = assets.find((f) => /^ar-[A-Za-z0-9_-]+\.js$/.test(f));
     const ruAsset = assets.find((f) => /^ru-[A-Za-z0-9_-]+\.js$/.test(f));
@@ -315,8 +324,8 @@ describe('inline theme-init CSP hash and locale preloading', () => {
         html,
         path.relative(distDir, htmlPath),
       );
-      expect(scriptBody).toContain(`/file-station/assets/${arAsset}`);
-      expect(scriptBody).toContain(`/file-station/assets/${ruAsset}`);
+      expect(scriptBody).toContain(`${normalizedBase}assets/${arAsset}`);
+      expect(scriptBody).toContain(`${normalizedBase}assets/${ruAsset}`);
       if (builtHash === null) {
         builtHash = computedHash;
       } else {
@@ -331,25 +340,27 @@ describe('inline theme-init CSP hash and locale preloading', () => {
     expect(distHeadersScriptSrc).toContain(expectedToken);
     expect(distHeadersScriptSrc).not.toMatch(/'unsafe-inline'/i);
 
-    const publicHeaders = fs.readFileSync(
-      path.resolve(process.cwd(), 'public', '_headers'),
-      'utf8',
-    );
-    expect(publicHeaders.match(/script-src[^;\n]+/i)?.[0] ?? '').toContain(
-      expectedToken,
-    );
+    if (normalizedBase === '/file-station/') {
+      const publicHeaders = fs.readFileSync(
+        path.resolve(process.cwd(), 'public', '_headers'),
+        'utf8',
+      );
+      expect(publicHeaders.match(/script-src[^;\n]+/i)?.[0] ?? '').toContain(
+        expectedToken,
+      );
 
-    const vercelConfig = JSON.parse(
-      fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8'),
-    ) as {
-      headers: Array<{ headers: Array<{ key: string; value: string }> }>;
-    };
-    const vercelCsp =
-      vercelConfig.headers[0]?.headers.find(
-        (h) => h.key === 'Content-Security-Policy',
-      )?.value ?? '';
-    expect(vercelCsp.match(/script-src[^;]+/i)?.[0] ?? '').toContain(
-      expectedToken,
-    );
+      const vercelConfig = JSON.parse(
+        fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8'),
+      ) as {
+        headers: Array<{ headers: Array<{ key: string; value: string }> }>;
+      };
+      const vercelCsp =
+        vercelConfig.headers[0]?.headers.find(
+          (h) => h.key === 'Content-Security-Policy',
+        )?.value ?? '';
+      expect(vercelCsp.match(/script-src[^;]+/i)?.[0] ?? '').toContain(
+        expectedToken,
+      );
+    }
   });
 });

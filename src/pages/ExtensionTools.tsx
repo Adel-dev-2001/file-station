@@ -98,8 +98,14 @@ export default function ExtensionTools() {
               >
                 {t('extensionTools.newExtension')}
               </label>
-              <div className="flex overflow-hidden rounded-xl border border-gray-200 bg-white transition-shadow focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-500 dark:border-white/10 dark:bg-surface">
-                <div className="flex items-center justify-center border-e border-gray-200 bg-gray-50 px-4 font-mono font-bold text-gray-600 dark:border-white/10 dark:bg-surface-raised dark:text-gray-400">
+              <div
+                dir="ltr"
+                className="flex overflow-hidden rounded-xl border border-gray-200 bg-white transition-shadow focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-500 dark:border-white/10 dark:bg-surface"
+              >
+                <div
+                  aria-hidden="true"
+                  className="flex items-center justify-center border-e border-gray-200 bg-gray-50 px-4 font-mono font-bold text-gray-600 dark:border-white/10 dark:bg-surface-raised dark:text-gray-400"
+                >
                   .
                 </div>
                 <input

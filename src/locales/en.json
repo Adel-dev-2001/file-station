@@ -181,7 +181,7 @@
     "saveBtn": "Save with new extension",
     "invalidFile": "Please choose a non-empty file.",
     "fileTooLarge": "This tool accepts files up to 100 MB.",
-    "invalidExtension": "Use 1-12 letters or numbers for the new extension.",
+    "invalidExtension": "Use 1-12 Latin letters (a-z) or digits (0-9) for the new extension.",
     "error": "An error occurred while modifying the file.",
     "limits": "Maximum file size: 100 MB."
   },

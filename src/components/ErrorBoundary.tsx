@@ -42,7 +42,10 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4 text-gray-900 dark:bg-page dark:text-white">
+        <main
+          role="alert"
+          className="flex min-h-screen items-center justify-center bg-gray-50 p-4 text-gray-900 dark:bg-page dark:text-white"
+        >
           <div className="w-full max-w-md space-y-6 rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-xl dark:border-white/10 dark:bg-surface">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10 text-red-500">
               <AlertOctagon className="h-8 w-8" aria-hidden="true" />
@@ -83,7 +86,7 @@ export class ErrorBoundary extends Component<Props, State> {
               </Button>
             </div>
           </div>
-        </div>
+        </main>
       );
     }
 

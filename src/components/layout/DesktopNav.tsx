@@ -5,7 +5,11 @@ import { Link } from 'react-router-dom';
 import { LanguageMenu } from '@/components/layout/LanguageMenu';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { cn } from '@/lib/utils';
-import { getRoutesByCategory, NAV_CATEGORIES } from '@/routes';
+import {
+  getRoutesByCategory,
+  NAV_CATEGORIES,
+  normalizePathname,
+} from '@/routes';
 
 import type { NavCategoryId } from '@/routes';
 
@@ -31,6 +35,7 @@ export function DesktopNav({
   onSelectLanguage,
 }: DesktopNavProps) {
   const { t } = useTranslation();
+  const normalizedPathname = normalizePathname(pathname);
 
   return (
     <nav
@@ -39,10 +44,10 @@ export function DesktopNav({
     >
       <Link
         to="/"
-        aria-current={pathname === '/' ? 'page' : undefined}
+        aria-current={normalizedPathname === '/' ? 'page' : undefined}
         className={cn(
           'flex items-center rounded-lg px-2 py-1 whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none',
-          pathname === '/'
+          normalizedPathname === '/'
             ? 'text-primary-600 dark:text-primary-400'
             : 'hover:text-primary-600 dark:hover:text-primary-400',
         )}
@@ -83,7 +88,7 @@ export function DesktopNav({
               >
                 {items.map((item) => {
                   const IconComponent = item.icon;
-                  const isCurrent = pathname === item.path;
+                  const isCurrent = normalizedPathname === item.path;
                   return (
                     <li key={item.path}>
                       <Link

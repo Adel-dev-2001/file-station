@@ -82,7 +82,7 @@ export default function PdfTools() {
                       onClick={() => moveFile(index, index - 1)}
                       disabled={index === 0}
                       className="rounded border border-gray-200 bg-white/80 p-1 text-gray-700 hover:bg-white hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-30 dark:border-white/5 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20 dark:hover:text-blue-400 dark:focus-visible:ring-blue-400"
-                      aria-label={t('pdfTools.moveUp')}
+                      aria-label={`${t('pdfTools.moveUp')}: ${file.file.name}`}
                       title={t('pdfTools.moveUp')}
                     >
                       <ArrowUp className="h-4 w-4" aria-hidden="true" />
@@ -92,7 +92,7 @@ export default function PdfTools() {
                       onClick={() => moveFile(index, index + 1)}
                       disabled={index === files.length - 1}
                       className="rounded border border-gray-200 bg-white/80 p-1 text-gray-700 hover:bg-white hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-30 dark:border-white/5 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20 dark:hover:text-blue-400 dark:focus-visible:ring-blue-400"
-                      aria-label={t('pdfTools.moveDown')}
+                      aria-label={`${t('pdfTools.moveDown')}: ${file.file.name}`}
                       title={t('pdfTools.moveDown')}
                     >
                       <ArrowDown className="h-4 w-4" aria-hidden="true" />

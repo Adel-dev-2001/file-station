@@ -22,17 +22,17 @@ Live site: [https://adel-dev-2001.github.io/file-station/](https://adel-dev-2001
 
 ## Tools
 
-| Tool                       | Route              | Limits & Behavior                                                                                                                                                                  |
-| -------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PDF Merger                 | `/pdf-tools`       | 2–20 PDFs, 50 MB each, 100 MB combined; reorders files and rejects encrypted or corrupt PDFs with typed errors                                                                     |
-| Image Converter            | `/image-converter` | JPEG, PNG, WEBP, GIF, BMP up to 20 MB and 20 MP; exports PNG, JPG (white background fill for alpha), or WEBP (feature-detected); GIFs use the first frame                          |
-| Extension Changer          | `/extension-tools` | Files up to 100 MB, 1–12 alphanumeric extension chars; strips trailing dots from base names and renames extension only without transcoding                                         |
-| QR Code Generator          | `/qr-generator`    | Level H with mode-aware Version 40 limits (`3,057` numeric, `1,852` alphanumeric, `1,273` UTF-8 bytes), 128–512 px PNG export, contrast warning < 3:1                              |
-| Base64 Encoder / Decoder   | `/base64-tool`     | UTF-8 (`TextEncoder`/`TextDecoder`, `fatal: true`), `base64url` & whitespace support; 5M char limit, warning > 1M, 100k preview cap + Download                                     |
-| URL Encoder / Decoder      | `/url-tool`        | `encodeURIComponent` / `decodeURIComponent` with `URIError` handling; 5M char limit, warning > 1M, 100k preview cap + Download                                                     |
-| JSON Formatter & Validator | `/json-tool`       | Single-pass lossless formatter/minifier preserving big ints, `1.10`, `1e3`, `-0`, escapes, and duplicate keys; RFC 8259 errors with 1-based lines & Unicode code-point columns; 5M |
-| Password Generator         | `/pass-gen`        | 6–64 chars via `crypto.getRandomValues` with rejection sampling and Fisher-Yates shuffle                                                                                           |
-| Word & Character Counter   | `/word-count`      | 5M char limit (warning > 1M); verified-whitelist scanner + `Intl.Segmenter` delegation; original-grapheme `charsNoSpaces` ([details](docs/word-counter.md))                        |
+| Tool                       | Route              | Limits & Behavior                                                                                                                                                                                                                            |
+| -------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PDF Merger                 | `/pdf-tools`       | 2–20 PDFs, 50 MB each, 100 MB combined; reorders files and rejects encrypted or corrupt PDFs with typed errors                                                                                                                               |
+| Image Converter            | `/image-converter` | JPEG, PNG, WEBP, GIF, BMP up to 20 MB and 20 MP; exports PNG, JPG (white background fill for alpha), or WEBP (feature-detected); GIFs use the first frame                                                                                    |
+| Extension Changer          | `/extension-tools` | Files up to 100 MB, 1–12 alphanumeric extension chars; strips trailing dots from base names and renames extension only without transcoding                                                                                                   |
+| QR Code Generator          | `/qr-generator`    | Level H with mode-aware Version 40 limits (`3,057` numeric, `1,852` alphanumeric, `1,273` UTF-8 bytes), 128–512 px PNG export, contrast warning < 3:1                                                                                        |
+| Base64 Encoder / Decoder   | `/base64-tool`     | UTF-8 (`TextEncoder`/`TextDecoder`, `fatal: true`), `base64url` & whitespace support; 5,242,880 char limit, warning > 1M, 100k preview cap + Download                                                                                        |
+| URL Encoder / Decoder      | `/url-tool`        | `encodeURIComponent` / `decodeURIComponent` with `URIError` handling; 5,242,880 char limit, warning > 1M, 100k preview cap + Download                                                                                                        |
+| JSON Formatter & Validator | `/json-tool`       | Lossless formatter/minifier (validates with `JSON.parse`, then re-emits in one pass) preserving big ints, `1.10`, `1e3`, `-0`, escapes, and duplicate keys; RFC 8259 errors with 1-based lines & Unicode code-point columns; 5,242,880 chars |
+| Password Generator         | `/pass-gen`        | 6–64 chars via `crypto.getRandomValues` with rejection sampling and Fisher-Yates shuffle                                                                                                                                                     |
+| Word & Character Counter   | `/word-count`      | 5,242,880 char limit (warning > 1M); verified-whitelist scanner + `Intl.Segmenter` delegation; original-grapheme `charsNoSpaces` ([details](docs/word-counter.md))                                                                           |
 
 Additional pages: `/terms`, `/privacy`, `/support`, and `404`. Interface languages: English (`en`), Arabic (`ar`, RTL), and Russian (`ru`).
 
@@ -79,7 +79,7 @@ Optional environment variables (see [`.env.example`](./.env.example)):
 docs/                # screenshots/, testing.md, word-counter.md
 e2e/                 # accessibility.spec.ts, regressions.spec.ts, workflows.spec.ts
 public/              # _headers, icons, manifest, og-image.png
-scripts/             # bench-text.mjs, check-live.mjs, generate-assets.mjs, measure-lang-timing.mjs, prerender.mjs, verify-word-classes.mjs
+scripts/             # bench-text.mjs, check-live.mjs, generate-assets.mjs, measure-lang-timing.mjs, prerender.mjs, sync-csp-headers.mjs, verify-word-classes.mjs
 src/                 # components/, hooks/, lib/, locales/ (en/ar/ru), pages/, services/, types/
 ```
 
@@ -91,14 +91,14 @@ src/                 # components/, hooks/, lib/, locales/ (en/ar/ru), pages/, s
 
 ## Deployment
 
-- **GitHub Pages (default)**: Pushing to `main` triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml), running `typecheck`, `lint`, `format:check`, `test`, and `build` before publishing `dist/`. Set **Settings -> Pages -> Source** to **GitHub Actions** and submit `https://adel-dev-2001.github.io/file-station/sitemap.xml` in Google Search Console (subpath sites are not covered by domain-root `robots.txt`).
-- **Vercel / Netlify / Cloudflare Pages**: Set `VITE_BASE_PATH=/` and `VITE_SITE_URL=https://your-domain.example`, build `dist/`, and publish. [`vercel.json`](./vercel.json) and [`public/_headers`](./public/_headers) supply full HTTP security headers and SPA rewrites.
+- **GitHub Pages (default)**: Pushing to `main` triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml), running `typecheck`, `lint`, `format:check`, `build`, and `test` before publishing `dist/`. Set **Settings -> Pages -> Source** to **GitHub Actions** and submit `https://adel-dev-2001.github.io/file-station/sitemap.xml` in Google Search Console (subpath sites are not covered by domain-root `robots.txt`).
+- **Vercel / Netlify / Cloudflare Pages**: Set `VITE_BASE_PATH=/` and `VITE_SITE_URL=https://your-domain.example` (in the shell or `.env`), run `npm run build`, and publish `dist/`. Vite automatically rewrites `dist/_headers` with the built inline `theme-init` CSP hash for Netlify/Cloudflare Pages. Because Vercel reads [`vercel.json`](./vercel.json) before running the build and the committed `vercel.json` / [`public/_headers`](./public/_headers) target `/file-station/`, run `node scripts/sync-csp-headers.mjs` after building whenever `VITE_BASE_PATH` or `src/locales/{ar,ru}.json` changes so the updated `script-src` hash is committed before deploying to Vercel. `public/_headers` supplies HTTP security headers only (add a platform `_redirects` file for SPA fallback rewrites beyond prerendered routes); `vercel.json` supplies HTTP security headers, immutable `/assets/*` caching, and SPA rewrites.
 
 ## Security & Privacy
 
 - All file and text processing runs locally in the browser with no backend server and no third-party font or script requests (`@fontsource/inter` and `@fontsource/cairo` are self-hosted).
 - Only two `localStorage` keys are used: `file-station-theme` and `i18nextLng`.
-- `index.html`, all prerendered pages, and `404.html` enforce `<meta http-equiv="Content-Security-Policy">` (`script-src 'self' 'sha256-...'` matching the inlined pre-paint theme-init script, with no `'unsafe-inline'`). See [`SECURITY.md`](./SECURITY.md).
+- `index.html`, all prerendered pages, and `404.html` enforce `<meta http-equiv="Content-Security-Policy">` (`script-src 'self' 'sha256-...'` matching the inlined pre-paint theme-init script, with no `'unsafe-inline'` in `script-src`; `style-src` retains `'unsafe-inline'` for dynamic component styles). See [`SECURITY.md`](./SECURITY.md).
 
 ## Accessibility
 
@@ -118,7 +118,7 @@ Guarantees actively enforced by automated specs (`npm run e2e:all`), Lighthouse 
 - **Format scope**: Image Converter flattens animated GIFs to the first frame, Extension Changer renames only the filename extension without transcoding, and encrypted PDFs cannot be merged.
 - **QR capacity**: Fixed to level H single-segment mode (`3,057` numeric, `1,852` alphanumeric, or `1,273` UTF-8 bytes) without mixed-mode optimization.
 - **Word Counter & browser ICU**: Fast-path counting runs on a verified 1,710-code-point whitelist and delegates all other scalar values to `Intl.Segmenter`, so counts for rare scripts may vary slightly by browser ICU; see [`docs/word-counter.md`](./docs/word-counter.md) for exact rules and benchmarks.
-- **Static host headers & WebP**: GitHub Pages does not apply `public/_headers` or `vercel.json` (`frame-ancestors`/`X-Frame-Options`), and WebP export is disabled automatically where `canvas.toBlob('image/webp')` is unsupported (such as Windows WebKit).
+- **Static host headers & WebP**: GitHub Pages does not apply `public/_headers` or `vercel.json` (`frame-ancestors`/`X-Frame-Options`), and WebP export is disabled upfront where `canvas.toDataURL('image/webp')` is unsupported (such as Windows WebKit).
 - **Lighthouse CPU dependence & locale scope**: All Lighthouse medians reported in this repo are **English (`/`) unless explicitly stated**. Simulated 4x mobile CPU throttling scales directly with host CPU speed (`environment.benchmarkIndex`). On `Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz` (Windows x64), `v1.2.5` 5-run desktop medians reached `100` across all three languages (`en` LCP `215 ms` / `bmi 1722`, `ar` LCP `228 ms` / `bmi 1705`, `ru` LCP `224 ms` / `bmi 1720`), while 5-run mobile medians measured `en` `97–100` (LCP `769–777 ms`), `ar` `91–98` (LCP `776–783 ms`, CLS `0.012–0.0152`), and `ru` `87–98` (LCP `775–781 ms`, CLS `0.0055–0.0087`) depending on `benchmarkIndex` (`1695–1860.5`). The CI `lighthouse` job is non-blocking and CPU-dependent (see [`docs/testing.md`](./docs/testing.md)).
 
 ## Development Disclosure

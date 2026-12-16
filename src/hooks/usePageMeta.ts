@@ -53,9 +53,8 @@ export function usePageMeta() {
       : `${t('notFound.title')} | ${appName}`;
 
     const pageDesc = matched ? t(matched.descKey) : t('notFound.desc');
-    const canonicalUrl = buildCanonicalUrl(
-      matched ? matched.path : location.pathname,
-    );
+    // Match scripts/prerender.mjs by pointing unmatched 404 share URLs to the site root while removing rel="canonical".
+    const canonicalUrl = buildCanonicalUrl(matched ? matched.path : '/');
     const ogLocale = getOgLocale(i18n.resolvedLanguage ?? i18n.language);
 
     document.title = pageTitle;

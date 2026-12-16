@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
 import { inlineThemeInitPlugin } from './vite.theme-init';
 
@@ -52,53 +52,57 @@ function githubPages404PreviewPlugin(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({
-  base:
-    process.env.VITE_BASE_PATH ??
-    (mode === 'development' ? '/' : '/file-station/'),
-  plugins: [
-    react(),
-    tailwindcss(),
-    inlineThemeInitPlugin(),
-    githubPages404PreviewPlugin(),
-  ],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
-  },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          const normalized = id.replace(/\\/g, '/');
-          if (normalized.includes('/node_modules/pdf-lib/')) {
-            return 'vendor-pdf';
-          }
-          if (normalized.includes('/node_modules/qrcode.react/')) {
-            return 'vendor-qr';
-          }
-          if (normalized.includes('/node_modules/lucide-react/')) {
-            return 'vendor-icons';
-          }
-          if (
-            normalized.includes('/node_modules/i18next/') ||
-            normalized.includes('/node_modules/react-i18next/')
-          ) {
-            return 'vendor-i18n';
-          }
-          if (
-            normalized.includes('/node_modules/react/') ||
-            normalized.includes('/node_modules/react-dom/') ||
-            normalized.includes('/node_modules/react-router/') ||
-            normalized.includes('/node_modules/react-router-dom/') ||
-            normalized.includes('/node_modules/scheduler/')
-          ) {
-            return 'vendor-react';
-          }
-        },
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_');
+  return {
+    base:
+      process.env.VITE_BASE_PATH ||
+      env.VITE_BASE_PATH ||
+      (mode === 'development' ? '/' : '/file-station/'),
+    plugins: [
+      react(),
+      tailwindcss(),
+      inlineThemeInitPlugin(),
+      githubPages404PreviewPlugin(),
+    ],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, './src'),
       },
     },
-    chunkSizeWarningLimit: 600,
-  },
-}));
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            const normalized = id.replace(/\\/g, '/');
+            if (normalized.includes('/node_modules/pdf-lib/')) {
+              return 'vendor-pdf';
+            }
+            if (normalized.includes('/node_modules/qrcode.react/')) {
+              return 'vendor-qr';
+            }
+            if (normalized.includes('/node_modules/lucide-react/')) {
+              return 'vendor-icons';
+            }
+            if (
+              normalized.includes('/node_modules/i18next/') ||
+              normalized.includes('/node_modules/react-i18next/')
+            ) {
+              return 'vendor-i18n';
+            }
+            if (
+              normalized.includes('/node_modules/react/') ||
+              normalized.includes('/node_modules/react-dom/') ||
+              normalized.includes('/node_modules/react-router/') ||
+              normalized.includes('/node_modules/react-router-dom/') ||
+              normalized.includes('/node_modules/scheduler/')
+            ) {
+              return 'vendor-react';
+            }
+          },
+        },
+      },
+      chunkSizeWarningLimit: 600,
+    },
+  };
+});

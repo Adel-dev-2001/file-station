@@ -88,11 +88,19 @@ function Layout() {
   const handleToggleDropdown = (id: NavCategoryId) => {
     setActiveDropdown(activeDropdown === id ? null : id);
     setIsLangMenuOpen(false);
+    setIsMobileMenuOpen(false);
   };
 
   const handleToggleLangMenu = () => {
     setIsLangMenuOpen(!isLangMenuOpen);
     setActiveDropdown(null);
+    setIsMobileMenuOpen(false);
+  };
+
+  const handleToggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+    setActiveDropdown(null);
+    setIsLangMenuOpen(false);
   };
 
   return (
@@ -116,7 +124,7 @@ function Layout() {
         isLangMenuOpen={isLangMenuOpen}
         onToggleLangMenu={handleToggleLangMenu}
         isMobileMenuOpen={isMobileMenuOpen}
-        onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        onToggleMobileMenu={handleToggleMobileMenu}
         closeMenus={closeMenus}
       />
 

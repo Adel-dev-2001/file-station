@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+
 import { Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -21,10 +23,12 @@ export function LanguageMenu({
   onSelect,
 }: LanguageMenuProps) {
   const { t } = useTranslation();
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   return (
     <div className="relative">
       <button
+        ref={triggerRef}
         type="button"
         aria-expanded={isOpen}
         aria-controls="language-menu"
@@ -48,7 +52,11 @@ export function LanguageMenu({
                   type="button"
                   aria-current={isActive ? 'true' : undefined}
                   lang={lang.code}
-                  onClick={() => onSelect(lang.code)}
+                  onClick={() => {
+                    onSelect(lang.code);
+                    // Restore keyboard focus to the trigger before the menu unmounts.
+                    triggerRef.current?.focus();
+                  }}
                   className="w-full px-4 py-2 text-start text-gray-700 transition-colors hover:bg-gray-50 focus-visible:bg-gray-100 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none focus-visible:ring-inset data-[active=true]:text-primary-700 dark:text-gray-300 dark:hover:bg-white/5 dark:focus-visible:bg-white/10 dark:data-[active=true]:text-primary-400"
                   data-active={isActive}
                 >

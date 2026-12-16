@@ -176,9 +176,13 @@ export const APP_ROUTES: readonly AppRoute[] = (
   };
 });
 
+export function normalizePathname(pathname: string): string {
+  const trimmed = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return trimmed || '/';
+}
+
 export function findRouteByPath(pathname: string): AppRoute | undefined {
-  const normalized =
-    pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const normalized = normalizePathname(pathname);
   return APP_ROUTES.find((route) => route.path === normalized);
 }
 

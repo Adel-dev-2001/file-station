@@ -759,11 +759,16 @@ test.describe('Card focus-ring and slider clipping guards', () => {
         },
       ];
 
+      const expectedDir = lang === 'ar' ? 'rtl' : 'ltr';
+
       for (const scenario of scenarios) {
-        await page.goto(buildUrl(scenario.path, `?lng=${lang}`), {
+        await page.goto(buildUrl(scenario.path, lang), {
           waitUntil: 'networkidle',
         });
         await page.waitForSelector('main h1');
+        // Fail loudly if a locale fails to load and silently falls back to English LTR.
+        await expect(page.locator('html')).toHaveAttribute('lang', lang);
+        await expect(page.locator('html')).toHaveAttribute('dir', expectedDir);
         await scenario.setup();
 
         const cards = page.locator('main div.rounded-3xl.border');
