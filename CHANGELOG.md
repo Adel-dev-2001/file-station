@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.6] - 2026-12-16
+
+### Added
+
+- `Development Disclosure` section in `README.md` matching the repository's verification checks.
+- Dedicated manual cross-browser Playwright workflow (`.github/workflows/e2e-cross-browser.yml`, `workflow_dispatch`), keeping the default `.github/workflows/ci.yml` free of skipped jobs.
+- Optional `# VITE_BASE_PATH` entry documented in `.env.example`.
+- Localized `common.units.{px,kb,mb}` labels across `en`, `ar`, and `ru` for consistent, spaced unit display in `QrGenerator`, `PdfTools`, `ImageConverter`, and `ExtensionTools`.
+
+### Changed
+
+- Shortened the home page browser tab title (`index.html`, `src/locales/{en,ar,ru}.json`) to `File Station | Private File Tools` (with matching Arabic and Russian titles) and updated `src/routes.test.ts` to match single-line `<meta>` tags.
+- Updated `SECURITY.md` dependency audit status header to `v1.2.6` (`2026-12-16`).
+- Aligned documented text-tool maximum length with the `5,242,880` (`5 × 1024²`) character limit in `README.md`, `docs/testing.md`, and `docs/word-counter.md`, updated the workflow tree in `README.md`, and standardized unit spacing in `README.md`, `scripts/measure-lang-timing.mjs`, and `scripts/verify-word-classes.mjs`.
+- Replaced company/team-style wording (`we`/`our`/`us`) with single-maintainer phrasing across `en`, `ar`, and `ru` locales (keeping `terms.intro` within `70–160` characters without changing `LEGAL_LAST_UPDATED`).
+- Refined mobile wrapping, truncation, and keyboard focus rings (`min-w-0`, `shrink-0`, `whitespace-nowrap`, `flex-wrap`, `focus-visible:ring-2`) across header, navigation, footer, `LocaleLoadBanner`, `ErrorBoundary`, and tool pages.
+- Removed the unused `public/**/*.js` override block from `eslint.config.js`.
+
+### Fixed
+
+- Added Linux and macOS metric-compatible fallback fonts (`Liberation Sans`, `Helvetica Neue`, `Helvetica`, `Nimbus Sans`, `Roboto`, `Noto Sans`, `Ubuntu`, `DejaVu Sans`, `Noto Sans Arabic`) in `src/index.css` to keep Lighthouse CLS within budget (`<= 0.1`) on headless Linux runners.
+- Fixed nested parentheses in Russian `localeError.message`, corrected Arabic `"نسخ الحافظة"` to `"نسخ إلى الحافظة"`, replaced `"Upload Files"` with `"Select Files"`, and removed `"instantly without waiting"` from copy.
+- Set `dir={password ? 'ltr' : 'auto'}` in `src/pages/PassGen.tsx` so non-password RTL/LTR text follows the active reading direction.
+- Synchronized the pre-paint `theme-init` inline script CSP `'sha256-...'` hash in `public/_headers` and `vercel.json` after locale chunk updates.
+
+### Security
+
+- Patched the critical `cross-spawn` dev-dependency advisory via `npm audit fix` (`package-lock.json`).
+
 ## [1.2.5] - 2026-11-28
 
 ### Added
@@ -200,7 +229,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release with nine client-side utilities (PDF Merger, Image Converter, Extension Changer, QR Code Generator, Base64 Tool, URL Tool, JSON Formatter, Password Generator, Word Counter) in English, Arabic, and Russian.
 
-[Unreleased]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.5...HEAD
+[Unreleased]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.6...HEAD
+[1.2.6]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.2...v1.2.3

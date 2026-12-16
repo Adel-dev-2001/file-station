@@ -21,7 +21,7 @@ Reports are reviewed on a best-effort basis by the maintainer.
 
 ## Dependency Audit Status
 
-Verified on v1.2.5 (`2026-12-16`):
+Verified on v1.2.6 (`2026-12-16`):
 
 - `npm audit --omit=dev` (production dependencies): `found 0 vulnerabilities`.
 - `npm audit --audit-level=high` (all dependencies): `0` high or critical vulnerabilities (`4` moderate dev-only advisories remain in `glob <= 14.0.5` under `@lhci/cli`).

@@ -1,7 +1,7 @@
 {
   "name": "file-station",
   "private": true,
-  "version": "1.2.5",
+  "version": "1.2.6",
   "type": "module",
   "description": "Privacy-first, client-side file and developer utilities that run entirely in the browser.",
   "author": "Adel Mohamed (https://github.com/Adel-dev-2001)",
