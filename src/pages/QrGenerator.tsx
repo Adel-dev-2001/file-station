@@ -136,7 +136,7 @@ export default function QrGenerator() {
                       type="color"
                       value={fgColor}
                       onChange={(e) => setFgColor(e.target.value)}
-                      className="h-8 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
+                      className="h-8 w-8 cursor-pointer rounded border-0 bg-transparent p-0 focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-100 focus-visible:outline-none dark:focus-visible:ring-pink-400 dark:focus-visible:ring-offset-surface"
                     />
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export default function QrGenerator() {
                       type="color"
                       value={bgColor}
                       onChange={(e) => setBgColor(e.target.value)}
-                      className="h-8 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
+                      className="h-8 w-8 cursor-pointer rounded border-0 bg-transparent p-0 focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-100 focus-visible:outline-none dark:focus-visible:ring-pink-400 dark:focus-visible:ring-offset-surface"
                     />
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export default function QrGenerator() {
                       {t('qrGenerator.size')}
                     </label>
                     <span className="text-sm font-bold text-pink-700 dark:text-pink-400">
-                      {size}px
+                      {size} {t('common.units.px')}
                     </span>
                   </div>
                   <RangeSlider

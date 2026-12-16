@@ -90,13 +90,14 @@ export default function ImageConverter() {
               </div>
               <div className="flex w-full items-center justify-between gap-4 rounded-lg border border-gray-200 bg-gray-100 p-4 dark:border-white/5 dark:bg-white/5">
                 <div
-                  className="flex-1 truncate font-mono text-sm text-gray-700 dark:text-gray-300"
+                  className="min-w-0 flex-1 truncate font-mono text-sm text-gray-700 dark:text-gray-300"
                   dir="ltr"
                 >
                   {selectedFile.file.name}
                 </div>
-                <div className="shrink-0 text-sm font-semibold text-gray-600 dark:text-gray-400">
-                  {(selectedFile.file.size / 1024).toFixed(1)} KB
+                <div className="shrink-0 text-sm font-semibold whitespace-nowrap text-gray-600 dark:text-gray-400">
+                  {(selectedFile.file.size / 1024).toFixed(1)}{' '}
+                  {t('common.units.kb')}
                 </div>
               </div>
               <Button

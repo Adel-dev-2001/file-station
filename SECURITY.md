@@ -21,10 +21,10 @@ Reports are reviewed on a best-effort basis by the maintainer.
 
 ## Dependency Audit Status
 
-Verified on v1.2.4 (`2026-11-27`):
+Verified on v1.2.5 (`2026-12-16`):
 
 - `npm audit --omit=dev` (production dependencies): `found 0 vulnerabilities`.
-- `npm audit` (all dependencies, including exact-pinned Playwright, `@axe-core/playwright`, `@lhci/cli`, and `vitest` `^4.1.12`): `found 0 vulnerabilities`.
+- `npm audit --audit-level=high` (all dependencies): `0` high or critical vulnerabilities (`4` moderate dev-only advisories remain in `glob <= 14.0.5` under `@lhci/cli`).
 - `eslint` remains on `9.x` (`devDependency` only) until `eslint-plugin-jsx-a11y` supports `eslint@10`.
 - CI runs `npm audit --audit-level=high` on every pull request and push to `main`, and Dependabot checks npm and GitHub Actions dependencies weekly.
 

@@ -43,7 +43,12 @@
     "outputTruncated": "Preview truncated to the first {{shown}} of {{total}} characters for performance. Use Copy or Download for the full result.",
     "largeInputWarning": "Large input (over {{threshold}} characters). Some browsers may pause briefly while updating or scrolling the text box.",
     "inputTooLarge": "Input exceeds the {{max}} character limit.",
-    "copyFailed": "Could not copy to clipboard. Select the text and copy manually."
+    "copyFailed": "Could not copy to clipboard. Select the text and copy manually.",
+    "units": {
+      "px": "px",
+      "kb": "KB",
+      "mb": "MB"
+    }
   },
   "meta": {
     "home": {
@@ -105,11 +110,11 @@
     "howItWorks": {
       "title": "How it works",
       "step1Title": "Choose a Tool",
-      "step1Desc": "Select the tool you need from our collection above.",
-      "step2Title": "Upload Files",
+      "step1Desc": "Select the tool you need from the collection above.",
+      "step2Title": "Select Files",
       "step2Desc": "Drag & drop or select your files to begin processing.",
       "step3Title": "Download Result",
-      "step3Desc": "Get your modified files instantly without waiting."
+      "step3Desc": "Download your processed files once ready."
     },
     "faq": {
       "title": "Frequently Asked Questions",
@@ -183,10 +188,10 @@
   "terms": {
     "title": "Terms of Service",
     "lastUpdated": "Last updated: {{date}}",
-    "intro": "Welcome to File Station. By accessing our website and using our services, you agree to comply with and be bound by the following terms and conditions.",
+    "intro": "Welcome to File Station. By accessing this website and using its browser-based tools, you agree to comply with the following terms and conditions.",
     "s1": {
       "title": "1. Use of Service",
-      "body": "Our services are provided \"as is\" without any warranties. You agree to use the services only for lawful purposes and in accordance with these Terms."
+      "body": "File Station is provided \"as is\" without any warranties. You agree to use the tools only for lawful purposes and in accordance with these Terms."
     },
     "s2": {
       "title": "2. Data Privacy",
@@ -194,7 +199,7 @@
     },
     "s3": {
       "title": "3. Modifications",
-      "body": "We reserve the right to modify these terms at any time. Continued use of the service constitutes your acceptance of such modifications."
+      "body": "These terms may be modified at any time. Continued use of the site constitutes your acceptance of any updated terms."
     }
   },
   "privacy": {
@@ -211,15 +216,15 @@
     },
     "s3": {
       "title": "3. Changes to Privacy Policy",
-      "body": "We may update our Privacy Policy occasionally. We will notify you of any changes by posting the new Privacy Policy on this page."
+      "body": "This Privacy Policy may be updated occasionally. Any changes will be posted on this page."
     }
   },
   "support": {
     "title": "Support & Contact",
     "desc": "Need help with File Station? Read common answers in the FAQ or report bugs and feature requests on GitHub.",
-    "faqTitle": "Check out our FAQ",
-    "faqDesc": "Many common questions are answered in our FAQ section on the home page.",
-    "contactTitle": "Contact Us",
+    "faqTitle": "Check the FAQ",
+    "faqDesc": "Many common questions are answered in the FAQ section on the home page.",
+    "contactTitle": "Report an Issue",
     "contactDesc": "If you encounter a bug or have a feature request, please open an issue on GitHub.",
     "viewFaq": "View FAQ",
     "githubIssues": "GitHub Issues"

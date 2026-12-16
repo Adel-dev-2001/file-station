@@ -621,7 +621,7 @@ if (!isMainThread) {
 
     const elapsedSec = ((performance.now() - t0) / 1000).toFixed(2);
     console.log(
-      `Unicode Word-Class Verification (Node ${process.version}, ${workerCount} workers, ${elapsedSec}s)`,
+      `Unicode Word-Class Verification (Node ${process.version}, ${workerCount} workers, ${elapsedSec} s)`,
     );
     console.log(
       `  Scalar values tested:     ${summary.testedScalarValues.toLocaleString('en')} (all BMP + astral, excluding surrogates)`,

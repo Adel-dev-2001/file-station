@@ -41,7 +41,7 @@ export function DesktopNav({
         to="/"
         aria-current={pathname === '/' ? 'page' : undefined}
         className={cn(
-          'flex items-center rounded-lg px-2 py-1 transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none',
+          'flex items-center rounded-lg px-2 py-1 whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none',
           pathname === '/'
             ? 'text-primary-600 dark:text-primary-400'
             : 'hover:text-primary-600 dark:hover:text-primary-400',
@@ -62,7 +62,7 @@ export function DesktopNav({
               aria-controls={menuId}
               onClick={() => onToggleDropdown(category.id)}
               className={cn(
-                'flex items-center gap-1 rounded-lg p-2 transition-colors hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none dark:hover:text-white',
+                'flex items-center gap-1 rounded-lg p-2 whitespace-nowrap transition-colors hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none dark:hover:text-white',
                 isOpen ? 'text-gray-900 dark:text-white' : '',
               )}
             >
@@ -99,7 +99,7 @@ export function DesktopNav({
                       >
                         {IconComponent && (
                           <IconComponent
-                            className="me-3 h-4 w-4"
+                            className="me-3 h-4 w-4 shrink-0"
                             aria-hidden="true"
                           />
                         )}

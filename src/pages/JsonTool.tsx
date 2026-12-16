@@ -69,7 +69,7 @@ export default function JsonTool() {
               spellCheck={false}
             />
           </CardContent>
-          <div className="flex gap-3 border-t border-gray-200 bg-gray-100 px-6 py-4 dark:border-white/5 dark:bg-white/5">
+          <div className="flex flex-wrap gap-3 border-t border-gray-200 bg-gray-100 px-6 py-4 sm:flex-nowrap dark:border-white/5 dark:bg-white/5">
             <Button
               onClick={() => processJson(false)}
               className="flex-1 bg-amber-700 font-semibold text-white hover:bg-amber-800"

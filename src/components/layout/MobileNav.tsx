@@ -24,13 +24,13 @@ export function MobileNav({ pathname, closeMenus }: MobileNavProps) {
         aria-current={pathname === '/' ? 'page' : undefined}
         onClick={closeMenus}
         className={cn(
-          'flex items-center rounded-xl px-4 py-3 text-base font-semibold transition-colors',
+          'flex items-center rounded-xl px-4 py-3 text-base font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none',
           pathname === '/'
             ? 'bg-primary-500/10 text-primary-700 dark:text-primary-400'
             : 'text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-white/5',
         )}
       >
-        <Zap className="me-3 h-5 w-5" aria-hidden="true" />
+        <Zap className="me-3 h-5 w-5 shrink-0" aria-hidden="true" />
         {t('nav.home')}
       </Link>
 
@@ -49,14 +49,17 @@ export function MobileNav({ pathname, closeMenus }: MobileNavProps) {
                 aria-current={isCurrent ? 'page' : undefined}
                 onClick={closeMenus}
                 className={cn(
-                  'flex items-center rounded-xl px-4 py-3 text-sm font-semibold transition-colors',
+                  'flex items-center rounded-xl px-4 py-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none',
                   isCurrent
                     ? 'bg-primary-500/10 text-primary-700 dark:text-primary-400'
                     : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-white',
                 )}
               >
                 {IconComponent && (
-                  <IconComponent className="me-3 h-4 w-4" aria-hidden="true" />
+                  <IconComponent
+                    className="me-3 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
                 )}
                 {t(item.navNameKey ?? item.titleKey)}
               </Link>

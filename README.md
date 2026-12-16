@@ -27,7 +27,7 @@ Live site: [https://adel-dev-2001.github.io/file-station/](https://adel-dev-2001
 | PDF Merger                 | `/pdf-tools`       | 2–20 PDFs, 50 MB each, 100 MB combined; reorders files and rejects encrypted or corrupt PDFs with typed errors                                                                     |
 | Image Converter            | `/image-converter` | JPEG, PNG, WEBP, GIF, BMP up to 20 MB and 20 MP; exports PNG, JPG (white background fill for alpha), or WEBP (feature-detected); GIFs use the first frame                          |
 | Extension Changer          | `/extension-tools` | Files up to 100 MB, 1–12 alphanumeric extension chars; strips trailing dots from base names and renames extension only without transcoding                                         |
-| QR Code Generator          | `/qr-generator`    | Level H with mode-aware Version 40 limits (`3,057` numeric, `1,852` alphanumeric, `1,273` UTF-8 bytes), 128–512px PNG export, contrast warning < 3:1                               |
+| QR Code Generator          | `/qr-generator`    | Level H with mode-aware Version 40 limits (`3,057` numeric, `1,852` alphanumeric, `1,273` UTF-8 bytes), 128–512 px PNG export, contrast warning < 3:1                              |
 | Base64 Encoder / Decoder   | `/base64-tool`     | UTF-8 (`TextEncoder`/`TextDecoder`, `fatal: true`), `base64url` & whitespace support; 5M char limit, warning > 1M, 100k preview cap + Download                                     |
 | URL Encoder / Decoder      | `/url-tool`        | `encodeURIComponent` / `decodeURIComponent` with `URIError` handling; 5M char limit, warning > 1M, 100k preview cap + Download                                                     |
 | JSON Formatter & Validator | `/json-tool`       | Single-pass lossless formatter/minifier preserving big ints, `1.10`, `1e3`, `-0`, escapes, and duplicate keys; RFC 8259 errors with 1-based lines & Unicode code-point columns; 5M |
@@ -75,7 +75,7 @@ Optional environment variables (see [`.env.example`](./.env.example)):
 ## Project Layout
 
 ```text
-.github/workflows/   # ci.yml (Node 20/22/24, Chromium E2E, manual cross-browser, LHCI, audit), deploy.yml
+.github/workflows/   # ci.yml (Node 20/22/24, Chromium E2E, LHCI, audit), e2e-cross-browser.yml (manual), deploy.yml
 docs/                # screenshots/, testing.md, word-counter.md
 e2e/                 # accessibility.spec.ts, regressions.spec.ts, workflows.spec.ts
 public/              # _headers, icons, manifest, og-image.png
@@ -111,7 +111,7 @@ Guarantees actively enforced by automated specs (`npm run e2e:all`), Lighthouse 
 
 ## Known Limitations
 
-- **Client-side limits**: Enforced memory bounds are 20 PDFs / 50 MB each / 100 MB combined, 20 MB / 20 MP for images, 100 MB for extension renames, and 5,000,000 characters for text tools (100,000-character preview cap with full Copy/Download).
+- **Client-side limits**: Enforced memory bounds are 20 PDFs / 50 MB each / 100 MB combined, 20 MB / 20 MP for images, 100 MB for extension renames, and 5,242,880 characters (5 × 1024²) for text tools (100,000-character preview cap with full Copy/Download).
 - **Locale-chunk failure fallback**: Arabic (`ar`) and Russian (`ru`) translations load lazily (preloaded early via `<link rel="modulepreload">` when detected). If a locale chunk fails to download, `initI18n()` retries once after `300 ms` and then falls back to English without overwriting the stored `i18nextLng` preference, rendering an accessible `role="status"` English banner with **Retry** and **Dismiss** controls; failed language switches keep the active working language and show the same banner. If startup fails before React mounts, `src/main.tsx` renders a static reload-link fallback instead of a blank page.
 - **Bundled font subsets**: Only `.woff2` subsets for `cairo-arabic` (400–800), `cairo-latin` (400–800), and `inter-cyrillic` (400–700) are shipped (`src/fonts.css`), and `:root[lang='ar']` / `:root[lang='ru']` scope their font stacks to the active script. **Latin Extended, Greek, and Vietnamese glyphs fall back to the system font.**
 - **Large `<textarea>` layout pauses**: Text tools show a non-blocking warning above 1,000,000 characters, though native `<textarea>` layout for multi-MB single-line strings can still pause briefly (notably ~3.4 s in WebKit for 3 MB Base64 even though app-owned encoding completes in `< 100 ms`).
@@ -120,6 +120,10 @@ Guarantees actively enforced by automated specs (`npm run e2e:all`), Lighthouse 
 - **Word Counter & browser ICU**: Fast-path counting runs on a verified 1,710-code-point whitelist and delegates all other scalar values to `Intl.Segmenter`, so counts for rare scripts may vary slightly by browser ICU; see [`docs/word-counter.md`](./docs/word-counter.md) for exact rules and benchmarks.
 - **Static host headers & WebP**: GitHub Pages does not apply `public/_headers` or `vercel.json` (`frame-ancestors`/`X-Frame-Options`), and WebP export is disabled automatically where `canvas.toBlob('image/webp')` is unsupported (such as Windows WebKit).
 - **Lighthouse CPU dependence & locale scope**: All Lighthouse medians reported in this repo are **English (`/`) unless explicitly stated**. Simulated 4x mobile CPU throttling scales directly with host CPU speed (`environment.benchmarkIndex`). On `Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz` (Windows x64), `v1.2.5` 5-run desktop medians reached `100` across all three languages (`en` LCP `215 ms` / `bmi 1722`, `ar` LCP `228 ms` / `bmi 1705`, `ru` LCP `224 ms` / `bmi 1720`), while 5-run mobile medians measured `en` `97–100` (LCP `769–777 ms`), `ar` `91–98` (LCP `776–783 ms`, CLS `0.012–0.0152`), and `ru` `87–98` (LCP `775–781 ms`, CLS `0.0055–0.0087`) depending on `benchmarkIndex` (`1695–1860.5`). The CI `lighthouse` job is non-blocking and CPU-dependent (see [`docs/testing.md`](./docs/testing.md)).
+
+## Development Disclosure
+
+File Station was designed, tested, and reviewed by Adel Mohamed, using AI coding assistants extensively for implementation, refactoring, tests, and documentation. Every release is verified through TypeScript strict checking, ESLint, Prettier, Vitest unit tests, Playwright end-to-end and axe-core accessibility tests, word-class verification, live smoke checks, GitHub Actions CI, and manual testing.
 
 ## Contributing & License
 

@@ -16,7 +16,10 @@ export function Footer({ pathname }: FooterProps) {
         <p>
           &copy; {COPYRIGHT_YEAR} Adel Mohamed &middot; {t('common.mitLicense')}
         </p>
-        <nav aria-label={t('nav.footerNav')} className="flex gap-6">
+        <nav
+          aria-label={t('nav.footerNav')}
+          className="flex flex-wrap justify-center gap-x-6 gap-y-2"
+        >
           <Link
             to="/terms"
             aria-current={pathname === '/terms' ? 'page' : undefined}

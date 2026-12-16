@@ -71,14 +71,6 @@ export default tseslint.config(
     },
   },
   {
-    files: ['public/**/*.js'],
-    languageOptions: {
-      ecmaVersion: 2020,
-      sourceType: 'script',
-      globals: globals.browser,
-    },
-  },
-  {
     files: [
       'vite.config.ts',
       'vite.theme-init.ts',

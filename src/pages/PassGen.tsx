@@ -62,7 +62,7 @@ export default function PassGen() {
             <div
               data-testid="generated-password"
               className="min-w-0 flex-1 font-mono text-xl tracking-wider break-all select-all sm:text-2xl"
-              dir="ltr"
+              dir={password ? 'ltr' : 'auto'}
               role={!password ? 'alert' : undefined}
             >
               {password || t('passGen.noGroupSelected')}
@@ -75,7 +75,7 @@ export default function PassGen() {
                   title={t('passGen.regenerateBtn')}
                   aria-label={t('passGen.regenerateBtn')}
                   onClick={generate}
-                  className="rounded-lg bg-gray-200/80 p-2 text-gray-700 transition-colors hover:bg-gray-300 hover:text-gray-900 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20 dark:hover:text-white"
+                  className="rounded-lg bg-gray-200/80 p-2 text-gray-700 transition-colors hover:bg-gray-300 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20 dark:hover:text-white dark:focus-visible:ring-offset-surface"
                 >
                   <RefreshCw className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -86,7 +86,7 @@ export default function PassGen() {
                     isCopied ? t('passGen.copied') : t('passGen.copyBtn')
                   }
                   onClick={handleCopy}
-                  className="rounded-lg bg-gray-200/80 p-2 text-gray-700 transition-colors hover:bg-gray-300 hover:text-emerald-700 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20 dark:hover:text-emerald-400"
+                  className="rounded-lg bg-gray-200/80 p-2 text-gray-700 transition-colors hover:bg-gray-300 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20 dark:hover:text-emerald-400 dark:focus-visible:ring-offset-surface"
                 >
                   {isCopied ? (
                     <CheckCircle2

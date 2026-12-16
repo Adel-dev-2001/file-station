@@ -77,7 +77,7 @@ export function LocaleLoadBanner() {
             type="button"
             onClick={handleRetry}
             disabled={isRetrying}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-800 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-amber-900 focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 focus-visible:ring-offset-amber-50 focus-visible:outline-none disabled:opacity-60 dark:bg-amber-400 dark:text-gray-950 dark:hover:bg-amber-300 dark:focus-visible:ring-amber-300 dark:focus-visible:ring-offset-amber-950"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-800 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-amber-900 focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 focus-visible:ring-offset-amber-50 focus-visible:outline-none disabled:opacity-60 dark:bg-amber-400 dark:text-gray-950 dark:hover:bg-amber-300 dark:focus-visible:ring-amber-300 dark:focus-visible:ring-offset-amber-950"
           >
             <RefreshCw
               className={

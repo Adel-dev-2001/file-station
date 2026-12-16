@@ -67,11 +67,11 @@ export default function ExtensionTools() {
       ) : (
         <Card>
           <CardContent className="space-y-6 pt-6">
-            <div className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-gray-100 p-6 dark:border-white/5 dark:bg-white/5">
+            <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-gray-200 bg-gray-100 p-6 sm:flex-nowrap dark:border-white/5 dark:bg-white/5">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400">
                 <FileCog className="h-7 w-7" aria-hidden="true" />
               </div>
-              <div className="flex-1 overflow-hidden">
+              <div className="min-w-0 flex-1 overflow-hidden">
                 <div
                   className="truncate font-mono text-lg font-semibold text-gray-800 dark:text-gray-200"
                   dir="ltr"
@@ -79,7 +79,7 @@ export default function ExtensionTools() {
                   {selectedFile.name}
                 </div>
                 <div className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                  {(selectedFile.size / 1024).toFixed(1)} KB
+                  {(selectedFile.size / 1024).toFixed(1)} {t('common.units.kb')}
                 </div>
               </div>
               <Button

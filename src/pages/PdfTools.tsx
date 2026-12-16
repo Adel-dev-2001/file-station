@@ -104,21 +104,22 @@ export default function PdfTools() {
                   </div>
 
                   <div
-                    className="flex-1 truncate font-mono text-sm leading-tight text-gray-700 dark:text-gray-300"
+                    className="min-w-0 flex-1 truncate font-mono text-sm leading-tight text-gray-700 dark:text-gray-300"
                     dir="ltr"
                   >
                     {file.file.name}
                   </div>
 
-                  <div className="w-20 text-end text-xs font-semibold text-gray-600 dark:text-gray-400">
-                    {(file.file.size / 1024 / 1024).toFixed(2)} MB
+                  <div className="min-w-20 shrink-0 text-end text-xs font-semibold whitespace-nowrap text-gray-600 dark:text-gray-400">
+                    {(file.file.size / 1024 / 1024).toFixed(2)}{' '}
+                    {t('common.units.mb')}
                   </div>
 
                   <button
                     type="button"
                     onClick={() => removeFile(file.id)}
                     aria-label={`${t('pdfTools.removeFile')}: ${file.file.name}`}
-                    className="rounded-lg p-2 text-gray-600 transition-colors hover:bg-red-500/10 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-1 focus-visible:outline-none dark:text-gray-400 dark:hover:text-red-400 dark:focus-visible:ring-red-400"
+                    className="shrink-0 rounded-lg p-2 text-gray-600 transition-colors hover:bg-red-500/10 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-1 focus-visible:outline-none dark:text-gray-400 dark:hover:text-red-400 dark:focus-visible:ring-red-400"
                   >
                     <Trash2 className="h-5 w-5" aria-hidden="true" />
                   </button>

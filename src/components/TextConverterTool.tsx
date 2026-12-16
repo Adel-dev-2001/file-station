@@ -126,7 +126,8 @@ export function TextConverterTool({
             aria-pressed={mode === 'encode'}
             onClick={() => setMode('encode')}
             className={cn(
-              'rounded-lg px-6 py-2 font-bold transition-colors',
+              'rounded-lg px-6 py-2 font-bold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-100 focus-visible:outline-none dark:focus-visible:ring-offset-surface',
+              styles.focus,
               mode === 'encode'
                 ? styles.activeMode
                 : 'text-gray-700 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white',
@@ -139,7 +140,8 @@ export function TextConverterTool({
             aria-pressed={mode === 'decode'}
             onClick={() => setMode('decode')}
             className={cn(
-              'rounded-lg px-6 py-2 font-bold transition-colors',
+              'rounded-lg px-6 py-2 font-bold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-100 focus-visible:outline-none dark:focus-visible:ring-offset-surface',
+              styles.focus,
               mode === 'decode'
                 ? styles.activeMode
                 : 'text-gray-700 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white',
@@ -193,7 +195,8 @@ export function TextConverterTool({
             aria-label={labels.swapMode}
             title={labels.swapMode}
             className={cn(
-              'flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-gray-100 shadow-lg transition-colors hover:bg-gray-200 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10',
+              'flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-gray-100 shadow-lg transition-colors hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-50 focus-visible:outline-none dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 dark:focus-visible:ring-offset-page',
+              styles.focus,
               styles.swapBtn,
             )}
           >

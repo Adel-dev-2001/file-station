@@ -47,18 +47,18 @@ export function Header({
       ref={dropdownRef}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex h-20 items-center justify-between gap-2">
           <Link
             to="/"
-            className="group flex items-center gap-3.5 rounded-xl focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
+            className="group flex min-w-0 items-center gap-3.5 rounded-xl focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
           >
             <div
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-primary-600 to-rose-500 text-lg font-extrabold text-white shadow-md transition-transform group-hover:scale-105"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-primary-600 to-rose-500 text-lg font-extrabold text-white shadow-md transition-transform group-hover:scale-105"
             >
               FS
             </div>
-            <span className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+            <span className="truncate text-xl font-bold tracking-tight text-gray-900 sm:text-2xl dark:text-white">
               {brandWords[0]}{' '}
               <span className="text-primary-600 dark:text-primary-400">
                 {brandWords.slice(1).join(' ')}
@@ -77,7 +77,7 @@ export function Header({
             onSelectLanguage={onSelectLanguage}
           />
 
-          <div className="flex items-center gap-4 lg:hidden">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4 lg:hidden">
             <ThemeToggle />
             <button
               type="button"

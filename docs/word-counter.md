@@ -64,7 +64,7 @@ The single-pass scanner in `src/lib/wordCount.ts` uses a committed, regenerable 
 
 ### Why a verified whitelist + `Intl.Segmenter` delegation instead of plain `Intl.Segmenter`
 
-Plain `Intl.Segmenter` (word + grapheme + sentence passes) is accurate, but iterating over 1,000,000–5,000,000 characters in V8/ICU takes ~700–900 ms for 1M characters of non-ASCII text (smart-punctuation English, Russian, Arabic) and ~3,375 ms for 5M characters of Arabic. Because the Word Counter supports up to 5,000,000 characters and runs on the main thread with `useDeferredValue`, calling plain `Intl.Segmenter` for every keystroke on large documents creates noticeable UI stalls.
+Plain `Intl.Segmenter` (word + grapheme + sentence passes) is accurate, but iterating over 1,000,000–5,000,000 characters in V8/ICU takes ~700–900 ms for 1M characters of non-ASCII text (smart-punctuation English, Russian, Arabic) and ~3,375 ms for 5M characters of Arabic. Because the Word Counter supports up to 5,242,880 characters (`5 × 1024²`) and runs on the main thread with `useDeferredValue`, calling plain `Intl.Segmenter` for every keystroke on large documents creates noticeable UI stalls.
 
 An earlier blacklist approach (delegating only Han, Hiragana, Katakana, Thai, Lao, Khmer, Myanmar, and Hebrew) proved brittle under independent fuzzing: unlisted code points such as Hangul syllables with separators (`"갘.갘"`) and the Katakana prolonged sound mark (`"ー"`, `U+30FC`, `Script=Common`) entered the fast-path FSM and disagreed with `Intl.Segmenter`.
 

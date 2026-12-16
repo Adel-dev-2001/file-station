@@ -63,13 +63,13 @@ export class ErrorBoundary extends Component<Props, State> {
               </div>
             )}
 
-            <div className="flex gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <Button
                 onClick={this.handleReload}
                 size="lg"
                 className="flex-1 gap-2 rounded-xl px-4"
               >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {i18n.t('errorBoundary.reload')}
               </Button>
               <Button
@@ -78,7 +78,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 size="lg"
                 className="flex-1 gap-2 rounded-xl px-4"
               >
-                <Home className="h-4 w-4" aria-hidden="true" />
+                <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {i18n.t('errorBoundary.home')}
               </Button>
             </div>

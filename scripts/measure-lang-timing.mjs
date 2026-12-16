@@ -278,7 +278,7 @@ async function main() {
       }
 
       console.log(
-        `\nLanguage Timing Summary (v${pkg.version}, ${opts.runs} runs, 150ms RTT / 1.6 Mbps / 4x CPU):`,
+        `\nLanguage Timing Summary (v${pkg.version}, ${opts.runs} runs, 150 ms RTT / 1.6 Mbps / 4x CPU):`,
       );
       for (const { code } of LANGUAGES) {
         const s = summary[code];
