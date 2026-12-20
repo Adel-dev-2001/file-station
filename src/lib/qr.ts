@@ -12,9 +12,6 @@ export const QR_CAPACITY_BY_MODE: Record<
   byte: { L: 2953, M: 2331, Q: 1663, H: 1273 },
 };
 
-export const QR_CAPACITY_BYTES: Record<QrErrorCorrectionLevel, number> =
-  QR_CAPACITY_BY_MODE.byte;
-
 export const QR_DEFAULT_LEVEL: QrErrorCorrectionLevel = 'H';
 export const QR_SIZE_MIN = 128;
 export const QR_SIZE_MAX = 512;

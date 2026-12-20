@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.7] - 2026-12-20
+
+### Added
+
+- Added `scripts/sync-csp-headers.mjs` to synchronize the built inline `theme-init` CSP `sha256` hash into `public/_headers` and `vercel.json`.
+- Added `<meta name="referrer" content="strict-origin-when-cross-origin" />` to `index.html`, `referrerPolicy="no-referrer"` on the external GitHub Issues link in `Support.tsx`, and `<meta name="twitter:image:alt">` across `index.html` and all prerendered pages.
+- Added `normalizePathname()` in `src/routes.ts` so trailing-slash routes keep accurate `aria-current="page"` and active navigation styles.
+
+### Changed
+
+- Pinned all GitHub Actions in `.github/workflows/ci.yml`, `deploy.yml`, and `e2e-cross-browser.yml` to immutable commit SHAs, updated single-runtime workflow jobs and `.nvmrc` to Node `24`, moved `npm run build` ahead of `npm test` in CI/deploy, scoped `deploy.yml` `pages: write` / `id-token: write` permissions strictly to the `deploy` job with `timeout-minutes`, and made `npm audit --audit-level=high` blocking in CI.
+- Loaded `VITE_BASE_PATH` via Vite `loadEnv()` in `vite.config.ts` and updated `src/themeInitCsp.test.ts`, `src/fonts.test.ts`, and `src/i18n.test.ts` to fail explicitly in CI if `dist/` is missing (using `ctx.skip()` locally).
+- Updated `public/site.webmanifest` `background_color` and `theme_color` to `#0B0C0E` to match HTML dark `theme-color`.
+- Refined `README.md` (including AI-assisted non-English/Russian translation note in `Development Disclosure`, centered HTML screenshot table with 5 fresh screenshots), `SECURITY.md`, `CONTRIBUTING.md`, `docs/testing.md`, and `docs/word-counter.md` (including `script-src` vs `style-src 'unsafe-inline'` clarity, `Parse + 1 pass`, `cyrillic-ext`, and exact `5,242,880` character limit).
+- Updated `en`, `ar`, and `ru` locale copy: replaced Arabic `تشفير` with `ترميز` for Base64/URL encoding, added animated-GIF first-frame caveats to `ar`/`ru`, clarified standard Base64 encoding in `ru`, noted Latin/ASCII restriction (`a-z`, `0-9`) on extension validation, aligned `"all tools"` wording, added missing privacy/QR contrast phrases, and replaced `"без загрузки файлов"` with `"без отправки на сервер"`.
+- Removed the redundant `<hr>` divider in `ImageConverter.tsx` and unused exports (`CardFooter`, `QR_CAPACITY_BYTES`, `THEME_INIT_SCRIPT`, `THEME_INIT_CSP_HASH`, and unreachable `.catch()` in `useDocumentLanguage.ts`).
+
+### Fixed
+
+- Fixed the double-`?lng=` query bug in `e2e/accessibility.spec.ts` card-clipping tests and asserted `html[lang]` and `html[dir]` so the Arabic RTL guard truly runs in Arabic.
+- Fixed RTL `.` prefix order in `ExtensionTools.tsx`, wrapped `ErrorBoundary.tsx` fallback in `<main role="alert">`, included filenames in PDF reorder button `aria-label`s, restored focus to the language menu trigger after selection, unified menu dismissal/Escape handling in `useMenus.ts` and `App.tsx`, respected `prefers-reduced-motion` on `#faq` jumps with `tabIndex={-1}`, improved skip-link focus ring, fixed `dir="auto"` in `TextConverterTool.tsx`, and fixed nested live regions + `role="group"` in `JsonTool.tsx`.
+- Aligned unmatched `404` `og:url`/`twitter:url` in `usePageMeta.ts` to the site root, rejected partially padded Base64 strings in `src/lib/base64.ts`, wrapped `copyPages()` and `save()` in `try/catch` in `src/services/pdfService.ts`, escaped `<` as `\u003c` in `scripts/prerender.mjs` JSON-LD, tested `c+U+2060` individually in `scripts/verify-word-classes.mjs`, and expanded `scripts/check-live.mjs` (HTTP CSP headers, single inline script, icon links, `robots.txt` sitemap URL match, and `404` canonical/CSP checks).
+
 ## [1.2.6] - 2026-12-16
 
 ### Added
@@ -78,7 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed blank below-the-fold home page sections in full-page screenshots, print, and Save as PDF caused by `whileInView` starting sections at `opacity: 0`.
-- Eliminated the render-blocking external `/theme-init.js` network request (`~312–351 ms` on throttled mobile) without weakening CSP (`script-src 'self' 'sha256-...'`, no `'unsafe-inline'`).
+- Eliminated the render-blocking external `/theme-init.js` network request (`~312–351 ms` on throttled mobile) without weakening `script-src` CSP (`script-src 'self' 'sha256-...'`, no `'unsafe-inline'` in `script-src`; `style-src` retains `'unsafe-inline'` for dynamic component styles).
 - Fixed square footer bar corners sticking out past the rounded `Card` corners on the JSON tool by adding `overflow-hidden` to `Card` (`src/components/ui/Card.tsx`), verified across all 9 tool pages in light/dark and EN/AR.
 
 ## [1.2.3] - 2026-11-26
@@ -229,7 +252,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release with nine client-side utilities (PDF Merger, Image Converter, Extension Changer, QR Code Generator, Base64 Tool, URL Tool, JSON Formatter, Password Generator, Word Counter) in English, Arabic, and Russian.
 
-[Unreleased]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.6...HEAD
+[Unreleased]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.7...HEAD
+[1.2.7]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Adel-dev-2001/file-station/compare/v1.2.3...v1.2.4

@@ -4,7 +4,7 @@ Thank you for your interest in contributing. File Station is a client-side web a
 
 ## Local Setup
 
-Prerequisites: Node.js `>= 20.19` (`.nvmrc` pins `22`).
+Prerequisites: Node.js `>= 20.19` (`.nvmrc` pins `24`).
 
 ```bash
 git clone https://github.com/Adel-dev-2001/file-station.git

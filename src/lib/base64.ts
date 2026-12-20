@@ -17,7 +17,8 @@ export function decodeBase64Utf8(input: string): string {
   const normalized = compact.replace(/-/g, '+').replace(/_/g, '/');
   if (
     normalized.length % 4 === 1 ||
-    !/^[A-Za-z0-9+/]*={0,2}$/.test(normalized)
+    !/^[A-Za-z0-9+/]*={0,2}$/.test(normalized) ||
+    (normalized.includes('=') && normalized.length % 4 !== 0)
   ) {
     throw new Error('Invalid Base64 input');
   }

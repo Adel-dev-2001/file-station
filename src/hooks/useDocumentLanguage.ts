@@ -18,12 +18,7 @@ export function useDocumentLanguage() {
   }, [currentLang, i18n]);
 
   const changeLanguage = (lng: string): Promise<ChangeLanguageResult> => {
-    return changeAppLanguage(lng).catch(() => ({
-      ok: false,
-      requestedLang: 'en',
-      activeLang:
-        currentLang === 'ar' || currentLang === 'ru' ? currentLang : 'en',
-    }));
+    return changeAppLanguage(lng);
   };
 
   return {

@@ -477,7 +477,8 @@ if (!isMainThread) {
         }
       } else {
         // Test single char, c+c, and c+U+2060 individually, plus remaining probes in a LF batch.
-        for (let p = 0; p < 2; p += 1) {
+        const individualProbes = [0, 1, 15];
+        for (const p of individualProbes) {
           const exp = countEdgeIcuWords(probes[p]);
           const act = countTextStats(probes[p], 'en').words;
           if (act !== exp) {
@@ -485,11 +486,19 @@ if (!isMainThread) {
           }
         }
 
-        const batch = probes.slice(2).join('\n');
+        const batchedIndices = [];
+        const batchedProbes = [];
+        for (let p = 0; p < probes.length; p += 1) {
+          if (!individualProbes.includes(p)) {
+            batchedIndices.push(p);
+            batchedProbes.push(probes[p]);
+          }
+        }
+        const batch = batchedProbes.join('\n');
         const batchExpected = countEdgeIcuWords(batch);
         const batchActual = countTextStats(batch, 'en').words;
         if (batchActual !== batchExpected) {
-          for (let p = 2; p < probes.length; p += 1) {
+          for (const p of batchedIndices) {
             const probe = probes[p];
             const exp = countEdgeIcuWords(probe);
             const act = countTextStats(probe, 'en').words;

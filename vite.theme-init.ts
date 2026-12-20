@@ -45,8 +45,6 @@ export function buildThemeInitScript(
   return `(function(){${themePart}${preloadPart}})();`;
 }
 
-export const THEME_INIT_SCRIPT = buildThemeInitScript();
-
 export function computeCspSha256(scriptContent: string): string {
   const digest = crypto
     .createHash('sha256')
@@ -54,8 +52,6 @@ export function computeCspSha256(scriptContent: string): string {
     .digest('base64');
   return `sha256-${digest}`;
 }
-
-export const THEME_INIT_CSP_HASH = computeCspSha256(THEME_INIT_SCRIPT);
 
 export function extractLocaleChunksFromBundle(
   bundle: OutputBundle | undefined,

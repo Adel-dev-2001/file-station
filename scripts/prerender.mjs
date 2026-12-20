@@ -189,7 +189,7 @@ export function buildRouteHtml(
         },
       ],
     };
-    const scriptBlock = `\n    <script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2)}\n    </script>`;
+    const scriptBlock = `\n    <script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2).replace(/</g, '\\u003c')}\n    </script>`;
     if (jsonLdPattern.test(html)) {
       html = html.replace(jsonLdPattern, () => scriptBlock);
     } else {

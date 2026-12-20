@@ -61,6 +61,7 @@ export default function Support() {
               href="https://github.com/Adel-dev-2001/file-station/issues"
               target="_blank"
               rel="noopener noreferrer"
+              referrerPolicy="no-referrer"
               className={buttonVariants({ className: 'w-full' })}
             >
               {t('support.githubIssues')}

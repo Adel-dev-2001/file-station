@@ -21,7 +21,7 @@ Reports are reviewed on a best-effort basis by the maintainer.
 
 ## Dependency Audit Status
 
-Verified on v1.2.6 (`2026-12-16`):
+Verified on v1.2.7 (`2026-12-20`):
 
 - `npm audit --omit=dev` (production dependencies): `found 0 vulnerabilities`.
 - `npm audit --audit-level=high` (all dependencies): `0` high or critical vulnerabilities (`4` moderate dev-only advisories remain in `glob <= 14.0.5` under `@lhci/cli`).
@@ -32,4 +32,4 @@ Verified on v1.2.6 (`2026-12-16`):
 
 - File Station runs entirely in the browser and does not send user files to an application backend.
 - All fonts (`@fontsource/inter`, `@fontsource/cairo`) and scripts are self-hosted; no third-party network requests are made at runtime.
-- GitHub Pages does not apply custom HTTP response headers from `public/_headers` or `vercel.json`. A `<meta http-equiv="Content-Security-Policy">` tag (`script-src 'self' 'sha256-...'` matching the inlined pre-paint theme-init script, without `'unsafe-inline'`) enforces CSP on static hosts, while `public/_headers` and `vercel.json` provide full HTTP security headers (including `frame-ancestors 'none'` and `X-Frame-Options: DENY`) on hosts that support them.
+- GitHub Pages does not apply custom HTTP response headers from `public/_headers` or `vercel.json`. A `<meta http-equiv="Content-Security-Policy">` tag (`script-src 'self' 'sha256-...'` matching the inlined pre-paint theme-init script, with no `'unsafe-inline'` in `script-src`; `style-src` retains `'unsafe-inline'` for dynamic component styles) enforces CSP on static hosts, while `public/_headers` and `vercel.json` provide full HTTP security headers (including `frame-ancestors 'none'` and `X-Frame-Options: DENY`) on hosts that support them.

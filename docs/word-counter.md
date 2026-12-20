@@ -8,7 +8,7 @@ This document details how [`src/lib/wordCount.ts`](../src/lib/wordCount.ts) and 
 - **Characters (`chars`)**: UAX #29 extended grapheme cluster count of the original text.
 - **Characters without spaces (`charsNoSpaces`)**: Number of grapheme clusters of the **original** text that are not entirely whitespace (`/^\s+$/`). Whitespace is never deleted before re-segmenting, so `"a \u0301b"` counts `3` non-whitespace clusters (`["a", " \u0301", "b"]`) and `"🇺 🇸"` counts `2` (`["🇺", "🇸"]`) rather than merging across deleted spaces.
 - **Paragraphs**: Non-empty lines separated by line breaks (`\n+`).
-- **Sentences**: `Intl.Segmenter(locale, { granularity: 'sentence' })` with case-sensitive title abbreviation merging (`Mr.`, `Mrs.`, `Ms.`, `Dr.`, `Prof.`, `Sr.`, `Jr.`, `St.`, `vs.`, `e.g.`, `i.e.`, and lowercase-continued `etc.`), plus a regex fallback aligned on tested cases when `Intl.Segmenter` is unavailable.
+- **Sentences**: `Intl.Segmenter(locale, { granularity: 'sentence' })` with case-sensitive title abbreviation merging (`Mr.`, `Mrs.`, `Ms.`, `Dr.`, `Prof.`, `Sr.`, `Jr.`, `St.`), case-insensitive Latin abbreviations (`vs.`, `e.g.`, `i.e.`), and lowercase-continued `etc.`, plus a regex fallback aligned on tested cases when `Intl.Segmenter` is unavailable.
 
 ## Verified Whitelist & Delegation Scope
 
@@ -37,26 +37,26 @@ The single-pass scanner in `src/lib/wordCount.ts` uses a committed, regenerable 
 
 [`scripts/bench-text.mjs`](../scripts/bench-text.mjs) prints the active Node, ICU, Unicode, and CPU model and measures real `src/lib/wordCount.ts` and `src/lib/jsonFormat.ts` timings (median of 3 runs). The numbers below were measured on the author's development machine (**`Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz`**, 4 logical cores, Windows x64, Node `v24.18.0`, ICU `78.3`, Unicode `17.0`). Timings are machine-dependent and **`npm run bench` is not a CI gate**; set `BENCH_BUDGET_SCALE=<factor>` (default `1`) if running on slower hardware without weakening the default budgets:
 
-| Workload                                                          | Path        | Median Time | Default Budget |
-| ----------------------------------------------------------------- | ----------- | ----------- | -------------- |
-| Word Counter — English ASCII (1,000,000 chars)                    | Fast path   | `81.0 ms`   | `< 250 ms`     |
-| Word Counter — English smart quotes & em dashes (1,000,000 chars) | Fast path   | `78.3 ms`   | `< 250 ms`     |
-| Word Counter — Russian (1,000,000 chars)                          | Fast path   | `74.5 ms`   | `< 250 ms`     |
-| Word Counter — Arabic (1,000,000 chars)                           | Fast path   | `67.8 ms`   | `< 250 ms`     |
-| Word Counter — Arabic with tashkeel (1,000,000 chars)             | Fast path   | `77.9 ms`   | `< 250 ms`     |
-| Word Counter — Persian with ZWNJ (1,000,000 chars)                | Fast path   | `66.8 ms`   | `< 250 ms`     |
-| Word Counter — Urdu with ZWNJ (1,000,000 chars)                   | Fast path   | `65.4 ms`   | `< 250 ms`     |
-| Word Counter — Hebrew with points (1,000,000 chars)               | Fast path   | `79.6 ms`   | `< 250 ms`     |
-| Word Counter — Hindi / Devanagari (1,000,000 chars)               | Delegated   | `222.7 ms`  | `< 600 ms`     |
-| Word Counter — Korean Hangul + separators (1,000,000 chars)       | Delegated   | `321.9 ms`  | `< 600 ms`     |
-| Word Counter — Japanese Kana + `U+30FC` (1,000,000 chars)         | Delegated\* | `334.8 ms`  | `< 600 ms`     |
-| Word Counter — Chinese (1,000,000 chars)                          | Delegated\* | `346.5 ms`  | `< 600 ms`     |
-| Word Counter — Thai (1,000,000 chars)                             | Delegated   | `266.6 ms`  | `< 600 ms`     |
-| Word Counter — Emoji-heavy (1,000,000 chars)                      | Delegated   | `208.5 ms`  | `< 600 ms`     |
-| Word Counter — Arabic (5,000,000 chars)                           | Fast path   | `304.5 ms`  | `< 1,500 ms`   |
-| Word Counter — Arabic with tashkeel (5,000,000 chars)             | Fast path   | `384.3 ms`  | `< 1,500 ms`   |
-| JSON Formatter — Lossless format (5,242,875 bytes)                | Single-pass | `207.6 ms`  | `< 500 ms`     |
-| JSON Formatter — Minify (5,242,875 bytes)                         | Single-pass | `67.6 ms`   | —              |
+| Workload                                                          | Path           | Median Time | Default Budget |
+| ----------------------------------------------------------------- | -------------- | ----------- | -------------- |
+| Word Counter — English ASCII (1,000,000 chars)                    | Fast path      | `81.0 ms`   | `< 250 ms`     |
+| Word Counter — English smart quotes & em dashes (1,000,000 chars) | Fast path      | `78.3 ms`   | `< 250 ms`     |
+| Word Counter — Russian (1,000,000 chars)                          | Fast path      | `74.5 ms`   | `< 250 ms`     |
+| Word Counter — Arabic (1,000,000 chars)                           | Fast path      | `67.8 ms`   | `< 250 ms`     |
+| Word Counter — Arabic with tashkeel (1,000,000 chars)             | Fast path      | `77.9 ms`   | `< 250 ms`     |
+| Word Counter — Persian with ZWNJ (1,000,000 chars)                | Fast path      | `66.8 ms`   | `< 250 ms`     |
+| Word Counter — Urdu with ZWNJ (1,000,000 chars)                   | Fast path      | `65.4 ms`   | `< 250 ms`     |
+| Word Counter — Hebrew with points (1,000,000 chars)               | Fast path      | `79.6 ms`   | `< 250 ms`     |
+| Word Counter — Hindi / Devanagari (1,000,000 chars)               | Delegated      | `222.7 ms`  | `< 600 ms`     |
+| Word Counter — Korean Hangul + separators (1,000,000 chars)       | Delegated      | `321.9 ms`  | `< 600 ms`     |
+| Word Counter — Japanese Kana + `U+30FC` (1,000,000 chars)         | Delegated\*    | `334.8 ms`  | `< 600 ms`     |
+| Word Counter — Chinese (1,000,000 chars)                          | Delegated\*    | `346.5 ms`  | `< 600 ms`     |
+| Word Counter — Thai (1,000,000 chars)                             | Delegated      | `266.6 ms`  | `< 600 ms`     |
+| Word Counter — Emoji-heavy (1,000,000 chars)                      | Delegated      | `208.5 ms`  | `< 600 ms`     |
+| Word Counter — Arabic (5,000,000 chars)                           | Fast path      | `304.5 ms`  | `< 1,500 ms`   |
+| Word Counter — Arabic with tashkeel (5,000,000 chars)             | Fast path      | `384.3 ms`  | `< 1,500 ms`   |
+| JSON Formatter — Lossless format (5,242,875 bytes)                | Parse + 1 pass | `207.6 ms`  | `< 500 ms`     |
+| JSON Formatter — Minify (5,242,875 bytes)                         | Parse + 1 pass | `67.6 ms`   | —              |
 
 \*Japanese Kana and Chinese words always delegate to `Intl.Segmenter`; verified standalone `G_BASE` code points skip the redundant grapheme pass unless a combining or non-base character appears.
 

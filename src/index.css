@@ -79,7 +79,7 @@
   --radius-3xl: 2rem;
 }
 
-/* Scope non-English UI font stacks to their active script so ar/ru pages do not fetch 4 extra cairo-latin weights for acronyms like PDF/JSON. */
+/* Scope non-English UI font stacks to their active script so ar/ru pages do not fetch 5 extra cairo-latin weights for acronyms like PDF/JSON. */
 :root[lang='ar'] {
   --font-sans:
     'Cairo Arabic', 'Cairo Arabic Fallback', 'Cairo Fallback', ui-sans-serif,

@@ -100,7 +100,10 @@ export default function JsonTool() {
                 : 'border-gray-200 dark:border-white/5',
             )}
           >
-            <div className="flex items-center gap-2" aria-live="polite">
+            <div
+              className="flex items-center gap-2"
+              aria-live={isValid === false ? undefined : 'polite'}
+            >
               {isValid === true && (
                 <span className="flex items-center text-sm font-bold text-emerald-700 dark:text-emerald-400">
                   <Check className="me-1 h-4 w-4" aria-hidden="true" />{' '}
@@ -172,6 +175,8 @@ export default function JsonTool() {
             )}
             <div
               data-testid="json-output"
+              role={isValid === false ? 'alert' : 'group'}
+              aria-label={t('jsonTool.outputLabel')}
               className={cn(
                 'ps-1 font-mono text-sm leading-relaxed break-all whitespace-pre-wrap sm:text-base',
                 isValid === false

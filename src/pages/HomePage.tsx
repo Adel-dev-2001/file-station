@@ -25,16 +25,23 @@ import type { ReactNode } from 'react';
 
 interface RevealSectionProps {
   id?: string;
+  tabIndex?: number;
   className?: string;
   children: ReactNode;
 }
 
-function RevealSection({ id, className, children }: RevealSectionProps) {
+function RevealSection({
+  id,
+  tabIndex,
+  className,
+  children,
+}: RevealSectionProps) {
   const { ref, revealed } = useInViewReveal<HTMLElement>();
   return (
     <section
       ref={ref}
       id={id}
+      tabIndex={tabIndex}
       className={cn('reveal-section', revealed && 'is-revealed', className)}
     >
       {children}
@@ -225,7 +232,8 @@ export default function HomePage() {
 
       <RevealSection
         id="faq"
-        className="below-fold-section mx-auto max-w-3xl scroll-mt-24 pt-4"
+        tabIndex={-1}
+        className="below-fold-section mx-auto max-w-3xl scroll-mt-24 pt-4 outline-none"
       >
         <h2 className="mb-10 text-center text-3xl font-black text-gray-900 dark:text-white">
           {t('home.faq.title')}

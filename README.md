@@ -12,13 +12,36 @@ Live site: [https://adel-dev-2001.github.io/file-station/](https://adel-dev-2001
 
 ## Screenshots
 
-| English (Light)                                                        | English (Dark)                                                       |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| ![Home page in English light mode](docs/screenshots/home-en-light.png) | ![Home page in English dark mode](docs/screenshots/home-en-dark.png) |
-
-| Arabic RTL (Dark)                                                       | QR Code Generator (Light)                                               |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| ![Home page in Arabic RTL dark mode](docs/screenshots/home-ar-dark.png) | ![QR code generator in light mode](docs/screenshots/tools-qr-light.png) |
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="docs/screenshots/home-en-light.jpg" alt="File Station home page in English light mode" width="400" /><br />
+        <sub>English (Light)</sub>
+      </td>
+      <td align="center">
+        <img src="docs/screenshots/home-en-dark.jpg" alt="File Station home page in English dark mode" width="400" /><br />
+        <sub>English (Dark)</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="docs/screenshots/tools-qr-dark.png" alt="QR Code Generator in dark mode showing size 256 px" width="400" /><br />
+        <sub>QR Code Generator (Dark)</sub>
+      </td>
+      <td align="center">
+        <img src="docs/screenshots/tools-password-dark.png" alt="Strong Password Generator in dark mode with length 30" width="400" /><br />
+        <sub>Password Generator (Dark)</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" colspan="2">
+        <img src="docs/screenshots/tools-word-count-dark.png" alt="Word and Character Counter in dark mode counting 42 words and 217 characters" width="400" /><br />
+        <sub>Word &amp; Character Counter (Dark)</sub>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ## Tools
 
@@ -27,7 +50,7 @@ Live site: [https://adel-dev-2001.github.io/file-station/](https://adel-dev-2001
 | PDF Merger                 | `/pdf-tools`       | 2–20 PDFs, 50 MB each, 100 MB combined; reorders files and rejects encrypted or corrupt PDFs with typed errors                                                                                                                               |
 | Image Converter            | `/image-converter` | JPEG, PNG, WEBP, GIF, BMP up to 20 MB and 20 MP; exports PNG, JPG (white background fill for alpha), or WEBP (feature-detected); GIFs use the first frame                                                                                    |
 | Extension Changer          | `/extension-tools` | Files up to 100 MB, 1–12 alphanumeric extension chars; strips trailing dots from base names and renames extension only without transcoding                                                                                                   |
-| QR Code Generator          | `/qr-generator`    | Level H with mode-aware Version 40 limits (`3,057` numeric, `1,852` alphanumeric, `1,273` UTF-8 bytes), 128–512 px PNG export, contrast warning < 3:1                                                                                        |
+| QR Code Generator          | `/qr-generator`    | Level H with mode-aware Version 40 limits (`3,057` numeric, `1,852` alphanumeric, `1,273` UTF-8 bytes), 128–512 px PNG export, contrast (< 3:1) and inverted-palette warnings                                                                |
 | Base64 Encoder / Decoder   | `/base64-tool`     | UTF-8 (`TextEncoder`/`TextDecoder`, `fatal: true`), `base64url` & whitespace support; 5,242,880 char limit, warning > 1M, 100k preview cap + Download                                                                                        |
 | URL Encoder / Decoder      | `/url-tool`        | `encodeURIComponent` / `decodeURIComponent` with `URIError` handling; 5,242,880 char limit, warning > 1M, 100k preview cap + Download                                                                                                        |
 | JSON Formatter & Validator | `/json-tool`       | Lossless formatter/minifier (validates with `JSON.parse`, then re-emits in one pass) preserving big ints, `1.10`, `1e3`, `-0`, escapes, and duplicate keys; RFC 8259 errors with 1-based lines & Unicode code-point columns; 5,242,880 chars |
@@ -38,7 +61,7 @@ Additional pages: `/terms`, `/privacy`, `/support`, and `404`. Interface languag
 
 ## Getting Started
 
-Prerequisites: Node.js `>= 20.19` (`.nvmrc` pins `22`).
+Prerequisites: Node.js `>= 20.19` (`.nvmrc` pins `24`).
 
 ```bash
 git clone https://github.com/Adel-dev-2001/file-station.git
@@ -123,7 +146,7 @@ Guarantees actively enforced by automated specs (`npm run e2e:all`), Lighthouse 
 
 ## Development Disclosure
 
-File Station was designed, tested, and reviewed by Adel Mohamed, using AI coding assistants extensively for implementation, refactoring, tests, and documentation. Every release is verified through TypeScript strict checking, ESLint, Prettier, Vitest unit tests, Playwright end-to-end and axe-core accessibility tests, word-class verification, live smoke checks, GitHub Actions CI, and manual testing.
+File Station was designed, tested, and reviewed by Adel Mohamed, using AI coding assistants extensively for implementation, refactoring, tests, documentation, and drafting non-English interface translations (including Russian, which has not been reviewed by a native Russian speaker). Every release is verified through TypeScript strict checking, ESLint, Prettier, Vitest unit tests, Playwright end-to-end and axe-core accessibility tests, word-class verification, live smoke checks, GitHub Actions CI, and manual testing.
 
 ## Contributing & License
 

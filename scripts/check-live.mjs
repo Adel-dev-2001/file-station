@@ -121,27 +121,7 @@ async function checkAsset(url, expectedKind) {
 
 console.log(`Live Smoke Check: ${baseUrl}`);
 
-// 1. Check robots.txt
-const robotsUrl = new URL('robots.txt', baseUrl).toString();
-try {
-  const res = await fetchWithTimeout(robotsUrl);
-  const body = await res.text();
-  if (res.status !== 200) {
-    fail(
-      `robots.txt (${robotsUrl}) returned HTTP ${res.status} (expected 200)`,
-    );
-  } else if (!/sitemap:/i.test(body)) {
-    fail(`robots.txt (${robotsUrl}) does not declare a Sitemap directive`);
-  } else {
-    pass();
-  }
-} catch (err) {
-  fail(
-    `robots.txt (${robotsUrl}) fetch failed: ${err instanceof Error ? err.message : String(err)}`,
-  );
-}
-
-// 2. Check sitemap.xml and extract route URLs
+// 1. Check sitemap.xml and extract route URLs
 const sitemapUrl = new URL('sitemap.xml', baseUrl).toString();
 let sitemapLocs = [];
 let sitemapOrigin = null;
@@ -168,6 +148,38 @@ try {
 } catch (err) {
   fail(
     `sitemap.xml (${sitemapUrl}) fetch failed: ${err instanceof Error ? err.message : String(err)}`,
+  );
+}
+
+// 2. Check robots.txt and match Sitemap directive (mapped when running against local preview)
+const robotsUrl = new URL('robots.txt', baseUrl).toString();
+try {
+  const res = await fetchWithTimeout(robotsUrl);
+  const body = await res.text();
+  const declaredSitemaps = body
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /^sitemap:\s*/i.test(line))
+    .map((line) => line.replace(/^sitemap:\s*/i, '').trim());
+  if (res.status !== 200) {
+    fail(
+      `robots.txt (${robotsUrl}) returned HTTP ${res.status} (expected 200)`,
+    );
+  } else if (
+    !declaredSitemaps.some((url) => {
+      const mapped = mapToTargetOrigin(url, baseOrigin, sitemapOrigin);
+      return mapped.toLowerCase() === sitemapUrl.toLowerCase();
+    })
+  ) {
+    fail(
+      `robots.txt (${robotsUrl}) Sitemap directive does not match ${sitemapUrl}`,
+    );
+  } else {
+    pass();
+  }
+} catch (err) {
+  fail(
+    `robots.txt (${robotsUrl}) fetch failed: ${err instanceof Error ? err.message : String(err)}`,
   );
 }
 
@@ -302,14 +314,15 @@ for (const loc of sitemapLocs) {
       );
     }
 
+    const cspHeader = res.headers.get('content-security-policy');
     const cspMeta = metas.find(
       (m) =>
         (m['http-equiv'] ?? '').toLowerCase() === 'content-security-policy',
     );
-    const scriptSrcDirective = (cspMeta?.content ?? '')
-      .split(';')
-      .map((part) => part.trim())
-      .find((part) => /^script-src\b/i.test(part));
+    const cspPolicies = [
+      ...(cspHeader ? [`HTTP header: ${cspHeader}`] : []),
+      ...(cspMeta?.content ? [`meta tag: ${cspMeta.content}`] : []),
+    ];
 
     const inlineScripts = [];
     const inlineRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
@@ -322,26 +335,47 @@ for (const loc of sitemapLocs) {
       }
     }
 
-    const themeScript = inlineScripts.find((code) =>
-      code.includes('file-station-theme'),
-    );
-    if (!themeScript) {
+    if (inlineScripts.length !== 1) {
+      fail(
+        `Route ${fetchUrl} expected exactly 1 executable inline script, found ${inlineScripts.length}`,
+      );
+    } else if (!inlineScripts[0].includes('file-station-theme')) {
       fail(`Route ${fetchUrl} is missing inline theme-init script`);
-    } else if (!scriptSrcDirective) {
-      fail(`Route ${fetchUrl} is missing CSP script-src directive`);
-    } else if (/'unsafe-inline'/i.test(scriptSrcDirective)) {
-      fail(`Route ${fetchUrl} CSP script-src must not allow 'unsafe-inline'`);
+    } else if (cspPolicies.length === 0) {
+      fail(`Route ${fetchUrl} is missing Content-Security-Policy`);
     } else {
       const digest = crypto
         .createHash('sha256')
-        .update(themeScript, 'utf8')
+        .update(inlineScripts[0], 'utf8')
         .digest('base64');
       const expectedToken = `'sha256-${digest}'`;
-      if (!scriptSrcDirective.includes(expectedToken)) {
-        fail(
-          `Route ${fetchUrl} CSP script-src does not match inline theme-init hash ${expectedToken}`,
-        );
-      } else {
+      let allPoliciesValid = true;
+      for (const policyEntry of cspPolicies) {
+        const sepIdx = policyEntry.indexOf(': ');
+        const sourceLabel = policyEntry.slice(0, sepIdx);
+        const policyValue = policyEntry.slice(sepIdx + 2);
+        const scriptSrcDirective = policyValue
+          .split(';')
+          .map((part) => part.trim())
+          .find((part) => /^script-src\b/i.test(part));
+        if (!scriptSrcDirective) {
+          fail(
+            `Route ${fetchUrl} (${sourceLabel}) is missing CSP script-src directive`,
+          );
+          allPoliciesValid = false;
+        } else if (/'unsafe-inline'/i.test(scriptSrcDirective)) {
+          fail(
+            `Route ${fetchUrl} (${sourceLabel}) CSP script-src must not allow 'unsafe-inline'`,
+          );
+          allPoliciesValid = false;
+        } else if (!scriptSrcDirective.includes(expectedToken)) {
+          fail(
+            `Route ${fetchUrl} (${sourceLabel}) CSP script-src does not match inline theme-init hash ${expectedToken}`,
+          );
+          allPoliciesValid = false;
+        }
+      }
+      if (allPoliciesValid) {
         pass();
       }
     }
@@ -359,6 +393,15 @@ for (const loc of sitemapLocs) {
     for (const href of stylesheets) {
       const cssUrl = new URL(href, fetchUrl).toString();
       await checkAsset(cssUrl, 'style');
+    }
+
+    const iconLinks = links.filter((l) => {
+      const rel = (l.rel ?? '').toLowerCase();
+      return (rel === 'icon' || rel === 'apple-touch-icon') && l.href;
+    });
+    for (const iconLink of iconLinks) {
+      const iconUrl = new URL(iconLink.href, fetchUrl).toString();
+      await checkAsset(iconUrl, 'image');
     }
 
     const manifestLink = links.find(
@@ -432,6 +475,50 @@ try {
     );
   } else {
     pass();
+  }
+  const notFoundLinks = extractTags(html, 'link');
+  if (notFoundLinks.some((l) => (l.rel ?? '').toLowerCase() === 'canonical')) {
+    fail(`Unknown route ${notFoundUrl} must not emit <link rel="canonical">`);
+  } else {
+    pass();
+  }
+  const notFoundCsp = metas.find(
+    (m) => (m['http-equiv'] ?? '').toLowerCase() === 'content-security-policy',
+  );
+  const notFoundScripts = [];
+  const notFoundScriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  let nfMatch;
+  while ((nfMatch = notFoundScriptRe.exec(html)) !== null) {
+    const attrs = getTagAttributes(`<script${nfMatch[1]}>`);
+    const type = (attrs.type ?? '').toLowerCase();
+    if (!attrs.src && type !== 'application/ld+json') {
+      notFoundScripts.push(nfMatch[2]);
+    }
+  }
+  if (notFoundScripts.length !== 1 || !notFoundCsp?.content) {
+    fail(
+      `Unknown route ${notFoundUrl} must have 1 inline theme-init script and a CSP meta tag`,
+    );
+  } else {
+    const nfDirective = notFoundCsp.content
+      .split(';')
+      .map((part) => part.trim())
+      .find((part) => /^script-src\b/i.test(part));
+    const nfDigest = crypto
+      .createHash('sha256')
+      .update(notFoundScripts[0], 'utf8')
+      .digest('base64');
+    if (
+      !nfDirective ||
+      /'unsafe-inline'/i.test(nfDirective) ||
+      !nfDirective.includes(`'sha256-${nfDigest}'`)
+    ) {
+      fail(
+        `Unknown route ${notFoundUrl} CSP script-src hash does not match inline script`,
+      );
+    } else {
+      pass();
+    }
   }
 } catch (err) {
   fail(

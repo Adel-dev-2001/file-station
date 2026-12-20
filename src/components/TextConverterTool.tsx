@@ -286,7 +286,11 @@ export function TextConverterTool({
                   ? 'text-red-700 dark:text-red-400'
                   : 'text-gray-800 dark:text-gray-200',
               )}
-              dir={mode === 'decode' ? 'auto' : 'ltr'}
+              dir={
+                mode === 'decode' || error || !preview.displayText
+                  ? 'auto'
+                  : 'ltr'
+              }
             >
               {preview.displayText || (
                 <span className="font-sans text-gray-600 italic dark:text-gray-400">

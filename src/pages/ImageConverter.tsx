@@ -198,8 +198,6 @@ export default function ImageConverter() {
                 )}
               </div>
 
-              <hr className="border-gray-200 dark:border-white/5" />
-
               <Button
                 onClick={convert}
                 disabled={isConverting}

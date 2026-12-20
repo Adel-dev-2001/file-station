@@ -53,9 +53,12 @@ export async function mergePdfs(files: File[]): Promise<Uint8Array> {
 
   for (const file of files) {
     const arrayBuffer = await file.arrayBuffer();
-    let pdf: PDFDocument;
     try {
-      pdf = await PDFDocument.load(arrayBuffer);
+      const pdf = await PDFDocument.load(arrayBuffer);
+      const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+      copiedPages.forEach((page) => {
+        mergedPdf.addPage(page);
+      });
     } catch (error) {
       if (
         error instanceof EncryptedPDFError ||
@@ -71,12 +74,11 @@ export async function mergePdfs(files: File[]): Promise<Uint8Array> {
         `PDF "${file.name}" could not be parsed.`,
       );
     }
-
-    const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
-    copiedPages.forEach((page) => {
-      mergedPdf.addPage(page);
-    });
   }
 
-  return mergedPdf.save();
+  try {
+    return await mergedPdf.save();
+  } catch {
+    throw new PdfMergeError('corrupt', 'Merged PDF could not be saved.');
+  }
 }

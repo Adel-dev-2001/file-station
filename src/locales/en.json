@@ -59,7 +59,7 @@
     "tag": "Runs locally in your browser",
     "title1": "Everything you need to manage",
     "title2": "your files in one place.",
-    "subtitle": "Merge PDFs, convert supported images, and use practical browser-based tools for everyday files and text. File contents for the implemented tools are processed locally in your browser.",
+    "subtitle": "Merge PDFs, convert supported images, and use practical browser-based tools for everyday files and text. File contents in all tools are processed locally in your browser.",
     "features": {
       "pdf": {
         "title": "PDF Merger",
@@ -79,7 +79,7 @@
       },
       "base64": {
         "title": "Base64 Tool",
-        "desc": "Encode and decode text strings to Base64 instantly."
+        "desc": "Encode and decode text strings to Base64."
       },
       "url": {
         "title": "URL Encoder",
@@ -119,9 +119,9 @@
     "faq": {
       "title": "Frequently Asked Questions",
       "q1": "Are my files secure?",
-      "a1": "All implemented tools process files and text locally in your browser. Nothing is uploaded to an application server, and all fonts and scripts are self-hosted.",
+      "a1": "All tools process files and text locally in your browser. Nothing is uploaded to an application server, and all fonts and scripts are self-hosted.",
       "q2": "Do I need to create an account?",
-      "a2": "No, File Station is designed to be used instantly without any registration or login required.",
+      "a2": "No, File Station can be used without any registration or login required.",
       "q3": "Is there a limit on file size?",
       "a3": "Yes. To limit memory use, the PDF merger accepts up to 20 files (50 MB each, 100 MB total), the image converter accepts images up to 20 MB, and the extension tool accepts files up to 100 MB."
     },
@@ -195,7 +195,7 @@
     },
     "s2": {
       "title": "2. Data Privacy",
-      "body": "All implemented tools process selected files and text locally in your browser. The application does not upload files to a server, and fonts and scripts are self-hosted with the site."
+      "body": "All tools process selected files and text locally in your browser. The application does not upload files to a server, and fonts and scripts are self-hosted with the site."
     },
     "s3": {
       "title": "3. Modifications",

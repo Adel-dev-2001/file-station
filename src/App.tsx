@@ -53,7 +53,10 @@ function Layout() {
     if (location.hash) {
       const target = document.getElementById(location.hash.slice(1));
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+        const reduceMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        ).matches;
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
         // Ensure skip-link hash jumps move keyboard focus to the landmark across all browsers (including WebKit).
         target.focus({ preventScroll: true });
       }
@@ -109,7 +112,7 @@ function Layout() {
       <a
         href="#main-content"
         tabIndex={0}
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-600 focus:outline-none"
       >
         {t('common.skipToContent')}
       </a>

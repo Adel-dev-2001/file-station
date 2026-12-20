@@ -74,13 +74,3 @@ export function CardDescription({
 export function CardContent({ ref, className, ...props }: CardProps) {
   return <div ref={ref} className={cn('p-6 pt-0', className)} {...props} />;
 }
-
-export function CardFooter({ ref, className, ...props }: CardProps) {
-  return (
-    <div
-      ref={ref}
-      className={cn('flex items-center p-6 pt-0', className)}
-      {...props}
-    />
-  );
-}
